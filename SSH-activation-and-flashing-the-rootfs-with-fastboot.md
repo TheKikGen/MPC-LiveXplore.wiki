@@ -46,9 +46,6 @@ Accept the warning, and you should normally get the Linux prompt.
           # ls -l /
 
 
-
-
-
-La modif est permanente.
+The hack is permanent (until you update again).
 
 
