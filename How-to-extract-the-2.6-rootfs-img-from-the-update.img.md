@@ -25,13 +25,16 @@ Search again for the footer magic bytes "59 5A", and remove all bytes after the 
 
 <img border="0" width="" src="https://github.com/TheKikGen/MPC-LiveXplore/blob/master/pic/updateimg-7zip4.JPG?raw=true"  />
 
-<img border="0" width="" src="https://github.com/TheKikGen/MPC-LiveXplore/blob/master/pic/updateimg-7zip3.JPG?raw=true"  />
-
 ## Uncompress the XZ file with 7ZIP
 
-Open the Update-2.6-rootfs.xz and extract it to a subdirectory.
+Open the Update-2.6-rootfs.xz with 7ZIP and extract it to a subdirectory.  You will encounter some errors but you can ignore it.  
 
-<img border="0" width="" src="https://github.com/TheKikGen/MPC-LiveXplore/blob/master/pic/updateimg-7zip5.JPG?raw=true"  />
+Rename the extracted file to Update-2.6-rootfs.img . Now you are ready to flash the rootfs volume.
+
+## Flash the rootfs volume with the fastboot utility
+
+
+
 
 
 
