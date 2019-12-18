@@ -57,7 +57,7 @@ sudo fastboot oem inmusic-unlock-magic-7de5fbc22b8b8c524e
 
 then flash the decompressed image (possibly change the name of the img file):
 ```
-sudo fastboot flash flash rootfs Update-2.6-rootfs.img
+sudo fastboot flash rootfs Update-2.6-rootfs.img
 >>Target reported max download size of 1879048192 bytes
 >>erasing'rootfs'....
 >>OKAY [ 3,631s]
