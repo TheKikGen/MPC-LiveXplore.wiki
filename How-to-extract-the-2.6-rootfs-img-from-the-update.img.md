@@ -35,7 +35,6 @@ Rename the extracted file to Update-2.6-rootfs.img . Now you are ready to flash 
 
 Official Akai updates only write to the rootfs partition. When the MPC is connected in update mode to a USB port, the "fastboot" command can be used to perform this operation manually from a command line. The fastboot is locked by a "magic" key, which can be seen in clear on a dump of the partition containing the bootloader, or by sniffing USB communications during a regular update with the Akai utility. Once unlocked, you can flash a new bootloader and file system on the internal SSD disk.
 
-Switch the MPC Live to "Update mode" (Settings menu, Infos, hold shift -> Update Mode choice).
 For unknown reasons, the fastboot utility doesn't work properly under Windows (but should be. Need more investigations), so the following is valid only on a Linux OS. 
 
 Connect the USB cable from the MPC to your PC. Re-boot the MPC in update mode ( "Preferences" menu, Shift key, then "Update" button at the bottom), as for a normal Akai update. Check that the MPC Live is in "fastboot" mode, by entering the command :
