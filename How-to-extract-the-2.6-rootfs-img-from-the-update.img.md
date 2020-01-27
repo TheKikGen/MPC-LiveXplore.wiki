@@ -66,7 +66,7 @@ sudo fastboot flash rootfs Update-2.6-rootfs.img
 >>OKAY [ 33,336s]
 >>finished. total time: 67,745s
 ```
-## Extract informations for an update.img file
+## Extract informations from an update.img file
 The update image file used for the MPC is in fact a dtb (Thanks to mamatt who has pointed that !!).  The structure is the following : 
 ```
 /dts-v1/;
