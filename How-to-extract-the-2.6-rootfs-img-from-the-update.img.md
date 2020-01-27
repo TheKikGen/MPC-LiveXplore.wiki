@@ -66,3 +66,35 @@ sudo fastboot flash rootfs Update-2.6-rootfs.img
 >>OKAY [ 33,336s]
 >>finished. total time: 67,745s
 ```
+## Extract informations for an update.img file
+The update image file used for the MPC is in fact a dtb (Thanks to mamatt who has pointed that !!).  The structure is the following : 
+```
+/dts-v1/;
+/ 
+{
+	timestamp = <0x5de0e899>;
+	description = "MPC upgrade image";
+	compatible = "inmusic,acv5", "inmusic,acv8";
+	inmusic,devices = <0x9e8403a 0x9e8403b>;
+	inmusic,version = "2.7.0.43";
+	images {
+		rootfs {
+			description = "Root filesystem";
+			data = <  (bynary data) >;
+			partition = "rootfs";
+			compression = "xz";
+			hash {
+				value = <0xba31c00 0x56e3a8f0 0x9a55019c 0x1e8f64c2 0xb173019b>;
+				algo = "sha1";
+			};
+		};
+	};
+};.
+
+```
+So theorically, it is possible to rebuild a modified update image, flashable with the Akai update tool.
+You can use the following command to generate the "dts" source file :
+ 
+`dtc -I dtb -O dts -o MPC-2.X-update.dts MPC-2.X-update.img`
+
+
