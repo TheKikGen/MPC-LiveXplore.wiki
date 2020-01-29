@@ -48,7 +48,7 @@ You should see your serial number appear.
 Unlock the bootloader :
 
 ```
-sudo fastboot oem inmusic-unlock-magic-7de5fbc22b8b8c524e
+sudo fastboot oem inmusic-unlock-magic-7de5fbc22b8c524e
 >>...
 >>OKAY [ 0.000s]
 >>finished. to
