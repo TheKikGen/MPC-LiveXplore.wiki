@@ -39,7 +39,7 @@ Reboot the MPC Live with the command :
 
 There you go. If all goes well, you will enable WIFI in the preferences, and you get the IP address of your MPC on your network. Then you enter the command:
 
-          $ ssh root@<adresse IP MPC>
+          $ ssh root@<MPC ip addr>
 
 Accept the warning, and you should normally get the Linux prompt.
 
