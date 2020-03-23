@@ -3,11 +3,11 @@ I plugged a TTL USB serial interface into the main CPU board after opening the c
 
 <img border="0" src="https://github.com/TheKikGen/USBMidiKliK4x4/wiki/mpclive-hack/akai-mpc-live-TTLserial.png?raw=true"  />
 
-`MPC      USB TTL STICK`
-`----------------------`
-`Ground ->  Ground`
-`TX     ->  RX`
-`RX     ->  TX`
+`MPC      USB TTL STICK`  
+`----------------------`  
+`Ground ->  Ground`  
+`TX     ->  RX`  
+`RX     ->  TX`  
 
 Do not connect the 3.3V or the 5V at all.
 
