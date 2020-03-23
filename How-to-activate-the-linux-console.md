@@ -11,7 +11,7 @@ I plugged a TTL USB serial interface into the main CPU board after opening the c
 
 Do not connect the 3.3V or the 5V at all.
 
-You must have a serial terminal emulation on your computer, for example TeraTerm or 
+You must have a serial terminal emulation on your computer, for example TeraTerm for Windows or Serial or Zterm on MacOSX.
 
 Once the connection is made, you can follow the entire Boot process of the MPC Live, until you get a login prompt. 
 
