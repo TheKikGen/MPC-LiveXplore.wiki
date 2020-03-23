@@ -3,6 +3,16 @@ I plugged a TTL USB serial interface into the main CPU board after opening the c
 
 <img border="0" src="https://github.com/TheKikGen/USBMidiKliK4x4/wiki/mpclive-hack/akai-mpc-live-TTLserial.png?raw=true"  />
 
+`MPC      USB TTL STICK`
+`----------------------`
+`Ground ->  Ground`
+`TX     ->  RX`
+`RX     ->  TX`
+
+Do not connect the 3.3V or the 5V at all.
+
+You must have a serial terminal emulation on your computer, for example TeraTerm or 
+
 Once the connection is made, you can follow the entire Boot process of the MPC Live, until you get a login prompt. 
 
 The "root" user without a password allows you to access the system, and for example to launch some ALSA commands (the Linux audio system).
