@@ -1,3 +1,4 @@
+**FROM 2.8 version, this is not necessary anymore !**
 
 <img border="0" width="350" src="https://github.com/TheKikGen/USBMidiKliK4x4/wiki/mpclive-hack/akai-mpc-live-usbmidiklik.jpg?raw=true"  />
 
