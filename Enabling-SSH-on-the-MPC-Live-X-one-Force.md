@@ -1,5 +1,29 @@
-For those who want to try the "ssh" experience on their MPC LIVE/X, a link to an image of the rootfs modified to enable ssh based on version 2.4. You need to have the fastboot utility on your computer.
+For those who want to try the "ssh" experience on their MPC LIVE/X/one/Force, you can download modified Akai 2.8 img here.
 
+This firmware image has the full Akai format, so it can be flashed with standard AKAI's update tools.   Download, unzip;  connect your MPC in update mode as usual and launch the FirmwareUpdater app.  There is little risk to make this update, since only the SSH configuration file and the MPC startup script have been modified. However, I decline any responsibility in case of problems with your hardware.  You perform this operation at your own risk!
+
+To enable SSH, the network must be active. You must therefore connect your MPC to WIFI or a wired network. Once connected, locate the IP address of your MPC on the network, then use an SSH command to connect remotely to the MPC Linux OS. e.g. "$ ssh root@<MPC IP addr>" on a command line.  
+
+Accept the usual SSH security warnings by answering "yes" to add permanently your MPC IP to the list of known hosts. No password is required.  The "root" account is obviously root, so be careful what you do...
+
+_LIVE/X/ONE_
+
+https://drive.google.com/drive/folders/1ZZVQT1f-D156KYx1DKEsKCp6KV2snpqq?usp=sharing
+
+_FORCE_
+
+https://drive.google.com/drive/folders/1Pdj-liZmR5Pa0Qy9Dcj_nF7q-TXS1D4Y?usp=sharing
+
+_USB Update : Single MPC image 2.8.1_
+
+A rapid patch of the 2.8.1 firmware to get a root SSH access to your MPC Live/X/One.  Nothing else was changed. Copy to the root of an USB key to proceed as mentioned in the Akai MPC update procedure.
+ 
+https://drive.google.com/file/d/1bEnjQCoJf7HNhCkk6VvpFhRQe59lmg-H/view?usp=sharing&fbclid=IwAR2MuHVgsh0XRDBTbxPIxsgFjTfblIYZr1I5YiJ6pe-r1byYUYPed5V1phI
+
+***
+Below is the previous manual procedure to do it with the 2.4 version of MPC Live.
+
+You need to have the fastboot utility on your computer.
 https://drive.google.com/open?id=1DYlFwQ5ElKaLnuQgDGbEXt7IDc6OHOen
 
 It's not a big risk, because you can reflash the official Akai image at any time, but I decline any responsibility if you screw up....I've already done it at least 10 times on my own MPC Live.
