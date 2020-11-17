@@ -48,4 +48,13 @@ Accept the warning, and you should normally get the Linux prompt.
 
 The hack is permanent (until you update again).
 
+The minimal /etc/ssh/sshd_config configuration file is :
+
+          PermitRootLogin yes
+          AuthorizedKeysFile	.ssh/authorized_keys
+          PasswordAuthentication yes
+          PermitEmptyPasswords yes
+          ChallengeResponseAuthentication no
+          UsePAM yes
+          Subsystem	sftp	/usr/libexec/sftp-server
 
