@@ -96,9 +96,10 @@ The update image file used for the MPC is in fact a dtb (Thanks to mamatt who ha
 };.
 
 ```
-So theorically, it is possible to rebuild a modified update image, flashable with the Akai update tool.
 You can use the following command to generate the "dts" source file :
  
 `dtc -I dtb -O dts -o MPC-2.X-update.dts MPC-2.X-update.img`
+
+It is possible to rebuild a modified Akai update image for the MPC and the Force hardwares, being flashable with the Akai official update tool or the usb procedure with the [mpc image extractor/maker tool](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/mpc_img_tool.py) 
 
 
