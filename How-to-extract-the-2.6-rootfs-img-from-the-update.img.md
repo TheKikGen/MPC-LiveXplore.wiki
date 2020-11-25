@@ -14,6 +14,8 @@ To do this, you need :
 
 Extract the update.img file from the MPCxxUpdaterWin.exe with 7zip, and rename it to "Update-2.6.ori.img".
 
+Note : you can also use the [mpc image extractor tool](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/mpc_img_tool.py) for a more automated procedure that will avoid you the extract/uncompress following steps.
+
 ## Extract the rootfs volume from the specific Akai Update.img
 
 <img border="0" width="" src="https://github.com/TheKikGen/MPC-LiveXplore/blob/master/pic/updateimg-7zip2.JPG?raw=true"  />
@@ -24,6 +26,7 @@ Since the version 2.6, the rootfs image is compressed with the XZ algorithm.  Op
 Search again for the footer magic bytes "59 5A", and remove all bytes after the footer to the end of the file. Save the file as "Update-2.6-rootfs.xz".
 
 <img border="0" width="" src="https://github.com/TheKikGen/MPC-LiveXplore/blob/master/pic/updateimg-7zip4.JPG?raw=true"  />
+
 
 ## Uncompress the XZ file with 7ZIP
 
