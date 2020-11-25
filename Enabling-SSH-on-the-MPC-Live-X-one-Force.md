@@ -36,4 +36,17 @@ I recommend to windows users to install the [WinSCP](https://winscp.net/eng/down
 The root directory is read only but you can write on internal/external sdcard or any usb disk. 
 You will find them at "/media" 
 
+
+The hack is permanent (until you update again).
+
+FYI, The minimal /etc/ssh/sshd_config configuration file is :
+
+          PermitRootLogin yes
+          AuthorizedKeysFile	.ssh/authorized_keys
+          PasswordAuthentication yes
+          PermitEmptyPasswords yes
+          ChallengeResponseAuthentication no
+          UsePAM yes
+          Subsystem	sftp	/usr/libexec/sftp-server
+
 Have fun !
