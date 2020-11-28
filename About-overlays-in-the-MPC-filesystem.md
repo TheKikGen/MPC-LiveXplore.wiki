@@ -4,7 +4,7 @@
            |   | | |  __/  . \  |   <  |   |  __/ |   |  |     (   | |   |\__ \
           _|  _| |_|\___| _|\_\_|_|\_\\____|\___|_|  _| _____|\__,_|_.__/ ____/
 
-
+## About overlays in the MPC filesystem 
 
 in Linux filesystem, an overlay filesystem combines two directories :
 - an ‘upper’ filesystem 
@@ -14,28 +14,122 @@ When a name exists in both, the object in the ‘upper’ filesystem is visible 
 is either hidden or, in the case of directories, merged with the ‘upper’ object.
 
 Then whenever a lookup is requested in such a merged directory, the lookup is performed in each actual directory and 
-the combined result is cached in the dentry belonging to the overlay filesystem.
- 
-If both actual lookups find directories, both are stored and a merged directory is created, otherwise only one is stored: 
-the upper if it exists, else the lower.
+the combined result is cached in the dentry belonging to the overlay filesystem.  If both actual lookups find directories, both are stored and a merged directory is created, otherwise only one is stored:  the upper if it exists, else the lower.
 
 still with me ?
 
-The Akai update process write an entirely new rootfs partition to the internal ssd. Overlaying with the sdcard avoidd the user lost all system settings, like WIFI configuration, bluetooth peripheral, and for sure, ssh if exists!
+The Akai update process replaces entirely the rootfs partition on the internal ssd by the update new rootfs : i.e., each time you update your MPC, the entire root filesystem is rewritten with a new one. Overlaying with the sdcard avoid the user to lost all their system settings, like WIFI configuration, bluetooth peripheral, and for sure, ssh, while allowing updates in /etc /var global.
 
+In the MPC, we look at mounted volumes with a mount command :
 
-/etc is mounted rw as :
-lowerdir=/etc
-upperdir=/media/az01-internal/system/etc/overlay
-workdir=/media/az01-internal/system/etc/.work (a hidden directory)
+````
+(...)
+overlay on /etc type overlay (rw,relatime,lowerdir=/etc,upperdir=/media/az01-internal/system/etc/overlay,workdir=/media/az01-internal/system/etc/.work)
+overlay on /var type overlay (rw,relatime,lowerdir=/var,upperdir=/media/az01-internal/system/var/overlay,workdir=/media/az01-internal/system/var/.work)
+(...)
+````
+(az01-internal is the internal sd card)
 
-/var is mounted rw, as 
-lowerdir=/var
-upperdir=/media/az01-internal/system/var/overlay,
-workdir=/media/az01-internal/system/var/.work
+So we have 
+- /var =  /media/az01-internal/system/var/overlay (upper - from sdcard )   +  /var (lower - from ssd)
+- /etc =  /media/az01-internal/system/etc/overlay (upper - from sdcard )   +  /etc (lower - from ssd)
 
-both upper and lower objects are directories so a merged directory /etc and /var are formed.
+The “workdir” .work is an empty directory on the same filesystem as upperdir caching the dentry belonging to the overlay filesystem.
 
-The “workdir” is an empty directory on the same filesystem as upperdir caching the dentry belonging to the overlay filesystem.
+Have a closer look on the sdcard : 
 
-so for example, your wifi configuration will not be lost when updating with a new firmware while allowing modifications o other configurations.
+````
+/media/az01-internal/system
+# /media/tkgl/mpcroot/bin/tree
+.
+|-- etc
+|   `-- overlay
+|       |-- dbus-1
+|       |-- group
+|       |-- group-
+|       |-- hostname
+|       |-- localtime -> ../usr/share/zoneinfo/Europe/Paris
+|       |-- machine-id
+|       |-- machine-info
+|       |-- mtab -> ../proc/self/mounts
+|       |-- passwd
+|       |-- passwd-
+|       |-- resolv.conf -> /run/connman/resolv.conf
+|       |-- shadow
+|       |-- shadow-
+|       |-- ssh
+|       |   |-- ssh_host_dsa_key
+|       |   |-- ssh_host_dsa_key.pub
+|       |   |-- ssh_host_ecdsa_key
+|       |   |-- ssh_host_ecdsa_key.pub
+|       |   |-- ssh_host_ed25519_key
+|       |   |-- ssh_host_ed25519_key.pub
+|       |   |-- ssh_host_rsa_key
+|       |   |-- ssh_host_rsa_key.pub
+|       |   `-- sshd_config
+|       `-- systemd
+|           `-- system
+|               `-- multi-user.target.wants
+|                   `-- sshd.service -> /usr/lib/systemd/system/sshd.service
+`-- var
+    `-- overlay
+        |-- cache
+        |   `-- private
+        |-- lib
+        |   |-- bluetooth
+        |   |   `-- 43:39:00:00:1F:AC
+        |   |       |-- 11:22:33:43:76:57
+        |   |       |   `-- info
+        |   |       |-- cache
+        |   |       |   |-- 11:22:33:43:76:57
+        |   |       |   |-- 58:51:00:53:3C:77
+        |   |       |   |-- 74:DF:BF:A8:D4:76
+        |   |       |   |-- 74:E1:B6:19:BB:02
+        |   |       |   |-- A4:45:19:14:49:AB
+        |   |       |   |-- C0:18:85:B6:DC:0F
+        |   |       |   |-- D0:05:2A:AF:0F:6E
+        |   |       |   |-- E4:22:A5:F0:CA:3E
+        |   |       |   `-- E4:A9:B6:19:1A:C3
+        |   |       `-- settings
+        |   |-- connman
+        |   |   |-- settings
+        |   |   `-- wifi_b0f1ecabe817_546f72676e65742d776972656c657373_managed_psk
+        |   |       |-- data
+        |   |       `-- settings
+        |   |-- inMusic
+        |   |   `-- 9E0C3419-93E1-4E92-B8E3-79141B049228
+        |   |       `-- DCS_UserDefinedDeviceName.var
+        |   |-- machines
+        |   |-- portables
+        |   |-- private
+        |   |-- systemd
+        |   |   |-- backlight
+        |   |   |   `-- platform-mipi-backlight:backlight:mipi-backlight
+        |   |   |-- catalog
+        |   |   |   `-- database
+        |   |   |-- coredump
+        |   |   |-- random-seed
+        |   |   `-- rfkill
+        |   |       |-- platform-ff0d0000.dwmmc:wlan
+        |   |       `-- platform-ff180000.serial:bluetooth
+        |   `-- udisks
+        |       |-- mtab
+        |       |-- mtab.H34IR0
+        |       `-- mtab.ZVW2R0
+        |-- lock -> ../run/lock
+        |-- log
+        |   |-- btmp
+        |   |-- journal
+        |   |-- lastlog
+        |   |-- private
+        |   `-- wtmp
+        |-- spool
+        `-- tmp
+            |-- com.akaipro.mpc.vcs-version
+            |-- com.akaipro.mpc.version
+            |-- juceAppLock_
+            |-- juceAppLock_MPC
+            |-- splicesync
+            `-- splicesync-log
+````
+
