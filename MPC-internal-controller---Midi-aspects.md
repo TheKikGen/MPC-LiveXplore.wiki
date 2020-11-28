@@ -1,4 +1,10 @@
 # MPC Live Controller Midi messages
+
+(work in progress)
+
+
+![MPC CC internal controller mapping](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/pic/MPC%20LIve%20Controller%20-%20Midi%20mapping.png?raw=true)
+
 # Cable 0 is used for system exclusive messages
 # Cable 1 is used for common MIDI messages 
 
