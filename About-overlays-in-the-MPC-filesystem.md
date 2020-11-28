@@ -132,9 +132,9 @@ Have a closer look on the sdcard :
             |-- splicesync
             `-- splicesync-log
 ````
-If we consider ssh for example, when sshd_config is missing on the sdcard (i suppose the "factory" default), the sshd_config from the rootfs will taken. If a sshd_confid exists on the sdcard, it will the one used by the sshd server, whatever the rootfs /etc/ssh conf is.
+If we consider ssh for example, when sshd_config is missing on the sdcard (i suppose the "factory" default), the sshd_config from the rootfs is selected. So no ssh access. If a sshd_confid exists on the sdcard, it will the one used by the sshd server, whatever the rootfs /etc/ssh conf is.
 
-So to active ssh, you need to either modify the sshd_config on the internal sdcard if it exists (impossible without ssh ha ha ha ha...)
+So to active ssh, you need to either modify the sshd_config on the internal sdcard if it exists (impossible without ssh ha ha ha ha...),
 Either delete the file on the sdcard, and modify the file of the updated image.  This is what is done on modified images.
 This approach is working for any other service managed from the /etc directory.
   
