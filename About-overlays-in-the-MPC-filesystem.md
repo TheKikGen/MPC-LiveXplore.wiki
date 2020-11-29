@@ -140,9 +140,9 @@ This approach is working for any other service managed from the /etc directory.
 
 To activate ssh permanently : 
 
-- The overlay on /etc must be stopped : `unmount /etc`, because sshd daemon is started before the overlay it-self.
+- The overlay on /etc must be stopped : `unmount /etc`, because sshd daemon is pre-started by the system before the overlay it-self.
 - The ro filesystem has to be rw  : `mount -o rw,remount /
-- To can enable the sshd service at boot time a link is created in the multi-user.target.wants :
+- To enable the sshd service at boot time a link is created in the multi-user.target.wants :
 `ln -s mpcmnt/usr/lib/systemd/system/sshd.service mpcmnt/etc/systemd/system/multi-user.target.wants/sshd.service`
 
 The sshd_config is in the /etc/ssh directory.
