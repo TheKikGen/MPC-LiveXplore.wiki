@@ -18,7 +18,7 @@ the combined result is cached in the dentry belonging to the overlay filesystem.
 
 still with me ?
 
-The Akai update process replaces entirely the rootfs partition on the internal ssd by the update new rootfs : i.e., each time you update your MPC, the entire root filesystem is rewritten with a new one. Overlaying with the sdcard avoid the user to lost all their system settings, like WIFI configuration, bluetooth peripheral, and for sure, ssh, while allowing updates in /etc /var global.
+The Akai update process replaces entirely the rootfs partition on the internal ssd by the update new rootfs : i.e., each time you update your MPC, the entire root filesystem is rewritten with a new one. Overlaying with the sdcard avoids the user to lost all their system settings, like WIFI configuration, bluetooth peripheral, and for sure, ssh, while allowing updates in /etc /var global.
 
 In the MPC, we look at mounted volumes with a mount command :
 
