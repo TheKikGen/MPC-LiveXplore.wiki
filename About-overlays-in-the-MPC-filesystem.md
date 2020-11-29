@@ -137,4 +137,16 @@ If we consider ssh for example, when sshd_config is missing on the sdcard (i sup
 So to active ssh, you need to either modify the sshd_config on the internal sdcard if it exists (impossible without ssh ha ha ha ha...),
 Either delete the file on the sdcard, and modify the file of the updated image.  This is what is done on modified images.
 This approach is working for any other service managed from the /etc directory.
+
+To activate ssh permanently : 
+
+- The overlay on /etc must be stopped : `unmount /etc`, because sshd daemon is started before the overlay it-self.
+- The ro filesystem has to be rw  : `mount -o rw,remount /
+- Nwo we can enable the sshd service at boot by creatin a link in the multi-user.target.wants :
+`ln -s mpcmnt/usr/lib/systemd/system/sshd.service mpcmnt/etc/systemd/system/multi-user.target.wants/sshd.service`
+
+The sshd_config is in the /etc/ssh directory.
+
+
+
   
