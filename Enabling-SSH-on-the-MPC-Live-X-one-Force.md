@@ -1,3 +1,11 @@
+
+        __ __| |           |  /_) |     ___|             |           |
+           |   __ \   _ \  ' /  | |  / |      _ \ __ \   |      _` | __ \   __|
+           |   | | |  __/  . \  |   <  |   |  __/ |   |  |     (   | |   |\__ \
+          _|  _| |_|\___| _|\_\_|_|\_\\____|\___|_|  _| _____|\__,_|_.__/ ____/
+
+## Enabling SSH on the MPC/Force 
+
 For those who want to try the "ssh" experience on their MPC LIVE/X/one/Force, you can download modified official Akai update img here.
 
 Those firmware image have the full Akai format, so they can be flashed with standard AKAI's update procedure.   
