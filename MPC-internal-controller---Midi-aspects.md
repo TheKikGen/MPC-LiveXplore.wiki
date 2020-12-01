@@ -5,21 +5,21 @@
 
 ![MPC CC internal controller mapping](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/pic/MPC%20LIve%20Controller%20-%20Midi%20mapping.png?raw=true)
 
-# Cable 0 is used for system exclusive messages
-# Cable 1 is used for common MIDI messages 
+Cable 0 is used for system exclusive messages
+Cable 1 is used for common MIDI messages 
 
-# Sent at the start of MPC application :
+Sent at the start of MPC application :
 F0 7E 00 06 01 F7
-# Controller answer :
-# 15 bytes Serial number                              X  X  X  X  X  X  X  X  X  X  X  X  X  X  X
+Controller answer :
+15 bytes Serial number                              X  X  X  X  X  X  X  X  X  X  X  X  X  X  X
 F0 7E 00 06 02 47 3B 00 19 00 01 01 01 7F 00 00 00 00 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 00 F7
 
-# MIDI Initialisatio (extract)
+MIDI Initialisatio (extract)
 
-# HOST asks controller identification on cable 0
-Host to Cable 0 => f0 7e 00 06 01 f7
+HOST asks controller identification on cable 0
+-Host to Cable 0 => f0 7e 00 06 01 f7
 
-# CTL sends id and serial (3B = MPC LIVE) to cable 0 and cable 1 
+ CTL sends id and serial (3B = MPC LIVE) to cable 0 and cable 1 
 0040   04 f0 7e 00 04 06 02 47 04 3b 00 19 04 00 01 01
 0050   04 01 7f 00 04 00 00 00 04 XX XX XX 04 XX XX XX
 0060   04 XX XX XX 04 XX XX XX 04 XX XX XX 06 00 f7 00
