@@ -45,6 +45,26 @@ You will find them at "/media"
 
 The hack is permanent (until you update again).
 
+## SSH in a nutshell
+
+You probably just activate the SSH server in your MPC, so it seems important to give you some explanations in a few lines what SHH is.
+
+SSH stands for "Secure Socket Shell". It is a network protocol, by far more complex than Telnet, the old unsecured method to access remotely to a server.  SSH has a strong level of security by offering communications encryption and authentication.  
+
+When you enter the "ssh root@(my id addr)" command in a terminal, your local ssh program initiates a SSH connection with the server (your MPC), listening permanently for connections, on the port 22.
+
+If you are accessing the SSH server for first time, the ssh program will ask you to authenticate server manually by verifying public key of server. You can see Public keys of server by using the "ssh-keyscan (ip addr)" command.
+````
+The authenticity of host '192.168.2.27 (192.168.2.27)' can't be established.
+ECDSA key fingerprint is SHA256:Bryrw6CItN8JKVyBe+eFNRHX6lP/oCbcdKLsWe2yC84.
+Are you sure you want to continue connecting (yes/no)? yes
+Warning: Permanently added '192.168.2.27' (ECDSA) to the list of known hosts.
+Connection closed by 192.168.2.27 port 22 
+````
+Once the key is verified, the server is added in the local known_hosts file in your $HOME/.ssh directory. This file contains the servers you have verified.  If this is not the first access to the server, the server’s identity is matched with that recorded information.
+
+
+
 FYI, The minimal /etc/ssh/sshd_config configuration file is :
 
              AuthenticationMethods none
