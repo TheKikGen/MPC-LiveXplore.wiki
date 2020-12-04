@@ -55,4 +55,5 @@ FYI, The minimal /etc/ssh/sshd_config configuration file is :
              ChallengeResponseAuthentication no
              UsePAM no
              Subsystem       sftp    /usr/libexec/sftp-server
-             Have fun !
+   
+Have fun !
