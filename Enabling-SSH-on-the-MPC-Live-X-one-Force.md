@@ -13,7 +13,7 @@ Nothing else than ssh activation was modified, so there is little risk to use th
 
 1. Download the file corresponding to your hardware [MPC ssh images](https://drive.google.com/drive/folders/1nE27XGWoJa_ifOs8TNLg57biWEOxwATO?usp=sharing)
 
-2. Rename the downloaded file by removing the "ssh" trailer so the file name becomes _MPC-_version_-Update.img_  
+2. Rename the downloaded file by removing the "bootstrap" trailer so the file name becomes _MPC-_version_-Update.img_  
 
 3. Copy the img file to the root directory of an usb key.
 A non-empty key will work contrary to what is stated in the documentation.
