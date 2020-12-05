@@ -51,29 +51,68 @@ You probably just activate the SSH server in your MPC, so it seems important to 
 
 SSH stands for "Secure Socket Shell". It is a network protocol, by far more complex than Telnet, the old unsecured method to access remotely to a server.  SSH has a strong level of security by offering communications encryption and authentication.  
 
-When you enter the "ssh root@(my id addr)" command in a terminal, your local ssh program initiates a SSH connection with the server (your MPC), listening permanently for connections, on the port 22.
+When you enter the "ssh root@(my id addr)" command in a terminal, your local ssh program initiates a SSH connection with the server (your MPC), listening permanently for connections, on the port 22.  If you are accessing the SSH server for first time, the ssh program will ask you to authenticate server manually by verifying public key of server. You can see Public keys of server by using the "ssh-keyscan (ip addr)" command.
 
-If you are accessing the SSH server for first time, the ssh program will ask you to authenticate server manually by verifying public key of server. You can see Public keys of server by using the "ssh-keyscan (ip addr)" command.
 ````
 The authenticity of host '192.168.2.27 (192.168.2.27)' can't be established.
 ECDSA key fingerprint is SHA256:Bryrw6CItN8JKVyBe+eFNRHX6lP/oCbcdKLsWe2yC84.
 Are you sure you want to continue connecting (yes/no)? yes
 Warning: Permanently added '192.168.2.27' (ECDSA) to the list of known hosts.
-Connection closed by 192.168.2.27 port 22 
 ````
+
 Once the key is verified, the server is added in the local known_hosts file in your $HOME/.ssh directory. This file contains the servers you have verified.  If this is not the first access to the server, the server’s identity is matched with that recorded information.
 
 
 
 FYI, The minimal /etc/ssh/sshd_config configuration file is :
 
-             AuthenticationMethods none
-             PermitRootLogin yes
-             AuthorizedKeysFile none
-             PasswordAuthentication yes
-             PermitEmptyPasswords yes
-             ChallengeResponseAuthentication no
-             UsePAM no
-             Subsystem       sftp    /usr/libexec/sftp-server
+````
+#	$OpenBSD: sshd_config,v 1.103 2018/04/09 20:41:22 tj Exp $
+
+# This is the sshd server system-wide configuration file.  See
+# sshd_config(5) for more information.
+
+# This sshd was compiled with PATH=/usr/bin:/bin:/usr/sbin:/sbin
+
+# The strategy used for options in the default sshd_config shipped with
+# OpenSSH is to specify options with their default value where
+# possible, but leave them commented.  Uncommented options override the
+# default value.
+
+# TKGL : prohibit-password changed to yes
+PermitRootLogin yes
+
+# The default is to check both .ssh/authorized_keys and .ssh/authorized_keys2
+# but this is overridden so installations will only check .ssh/authorized_keys
+AuthorizedKeysFile	.ssh/authorized_keys
+
+# TKGL : changed from no to yes
+PasswordAuthentication yes
+
+# TKGL : uncommented. Changed from no to yes
+PermitEmptyPasswords yes
+
+# Change to no to disable s/key passwords
+ChallengeResponseAuthentication no
+
+# Set this to 'yes' to enable PAM authentication, account processing,
+# and session processing. If this is enabled, PAM authentication will
+# be allowed through the ChallengeResponseAuthentication and
+# PasswordAuthentication.  Depending on your PAM configuration,
+# PAM authentication via ChallengeResponseAuthentication may bypass
+# the setting of "PermitRootLogin without-password".
+# If you just want the PAM account and session checks to run without
+# PAM authentication, then enable this but set PasswordAuthentication
+# and ChallengeResponseAuthentication to 'no'.
+UsePAM yes
+
+
+# no default banner path
+#Banner none
+
+# override default of no subsystems
+Subsystem	sftp	/usr/libexec/sftp-server
+````
+
    
 Have fun !
