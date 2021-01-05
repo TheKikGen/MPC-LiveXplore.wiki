@@ -1,6 +1,6 @@
 
 
-This is a short document that will amended later.
+This is a short document that will be amended later.
 
 
 1/ Change USB Cable for a shorter one
