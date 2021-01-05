@@ -20,7 +20,7 @@ still with me ?
 
 The Akai update process replaces entirely the rootfs partition on the internal ssd by the update new rootfs : i.e., each time you update your MPC, the entire root filesystem is rewritten with a new one. Overlaying with the sdcard avoids the user to lost all their system settings, like WIFI configuration, bluetooth peripheral, and for sure, ssh, while allowing updates in /etc /var global.
 
-In the MPC, we look at mounted volumes with a mount command :
+Logged in the MPC within a SSH session, if we look at mounted volumes with a mount command, we get :
 
 ````
 (...)
@@ -34,12 +34,12 @@ So we have
 - /var =  /media/az01-internal/system/var/overlay (upper - from sdcard )   +  /var (lower - from ssd)
 - /etc =  /media/az01-internal/system/etc/overlay (upper - from sdcard )   +  /etc (lower - from ssd)
 
-The “workdir” .work is an empty directory on the same filesystem as upperdir caching the dentry belonging to the overlay filesystem.
+The “workdir” .work is an empty hidden directory on the same filesystem as upperdir caching the dentry belonging to the overlay filesystem.
 
 Have a closer look on the sdcard : 
 
 ````
-/media/az01-internal/system
+cd /media/az01-internal/system
 # /media/tkgl/mpcroot/bin/tree
 .
 |-- etc
@@ -132,7 +132,7 @@ Have a closer look on the sdcard :
             |-- splicesync
             `-- splicesync-log
 ````
-If we consider ssh for example, when sshd_config is missing on the sdcard (i suppose the "factory" default), the sshd_config from the rootfs is selected. So no ssh access. If a sshd_confid exists on the sdcard, it will the one used by the sshd server, whatever the rootfs /etc/ssh conf is.
+If we consider ssh for example, when sshd_config is missing on the sdcard (i suppose being the "factory" default), the sshd_config from the rootfs is selected, so no ssh access enabled. If a sshd_confid exists on the sdcard, it will be the one used by the sshd server, whatever the rootfs /etc/ssh conf is.
 
 So to active ssh, you need to either modify the sshd_config on the internal sdcard if it exists (impossible without ssh ha ha ha ha...),
 Either delete the file on the sdcard, and modify the file of the updated image.  This is what is done on modified images.
