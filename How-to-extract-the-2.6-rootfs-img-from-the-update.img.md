@@ -14,7 +14,7 @@ To do this, you need :
 
 Extract the update.img file from the MPCxxUpdaterWin.exe with 7zip, and rename it to "Update-2.6.ori.img".
 
-Note : you can also use the [mpc image extractor tool](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/mpc_img_tool.py) for a more automated procedure that will avoid you the extract/uncompress following steps.
+Note : you can also use the [mpc image extractor tool](https://github.com/TheKikGen/MPC-LiveXplore/tree/master/imgmaker) for a more automated procedure that will avoid you the extract/uncompress following steps.
 
 ## Extract the rootfs volume from the specific Akai Update.img
 
@@ -100,6 +100,6 @@ You can use the following command to generate the "dts" source file :
  
 `dtc -I dtb -O dts -o MPC-2.X-update.dts MPC-2.X-update.img`
 
-It is possible to rebuild a modified Akai update image for the MPC and the Force hardwares, being flashable with the Akai official update tool or the usb procedure with the [mpc image extractor/maker tool](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/mpc_img_tool.py) 
+It is possible to rebuild a modified Akai update image for the MPC and the Force hardwares, being flashable with the Akai official update tool or the usb procedure with the [mpc image extractor/maker tool](https://github.com/TheKikGen/MPC-LiveXplore/tree/master/imgmaker) 
 
 
