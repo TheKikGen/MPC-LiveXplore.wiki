@@ -37,8 +37,10 @@ e.g. for a Launchpad Mk2 :
   <VALUE name="MidiLearnPreviousMapping" val="/usr/share/Akai/SME0/Midi Learn/Novation Launchpad Mk2.xmm"/>
 ``` 
 
-Finally, you need to reboot you MPC. 
-Important : you must highlight the "Control" box for your controller in the midi settings.
+Finally, you need to reboot you MPC.  
+
+Important : you must highlight the "Control" box for your controller in the midi settings.  
+
 You can define absolutely all MPC functions and buttons (PLAY, PLAY START, Pads, 16 QLInks, etc...) in that global mapping mode.
 
 This doesn't work for the Force as no "control" mode exists.
