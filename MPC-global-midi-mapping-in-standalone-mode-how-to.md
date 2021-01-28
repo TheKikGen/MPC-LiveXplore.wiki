@@ -50,3 +50,6 @@ Important : you must highlight the "Control" box for your controller in the midi
 You can define absolutely all MPC functions and buttons (PLAY, PLAY START, Pads, 16 QLInks, etc...) in that global mapping mode.
 
 This doesn't work for the Force as no "control" mode exists.
+
+
+NB : you need to [unlock the SSH access](https://github.com/TheKikGen/MPC-LiveXplore/wiki/Enabling-SSH-on-the-MPC-Live-X-one-Force) access on your MPC to activate this undocumented feature.
