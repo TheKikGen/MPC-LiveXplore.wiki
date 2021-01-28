@@ -1,4 +1,10 @@
-NB : You need ssh access to your MPC Live/Live MkII/One/X.  
+
+        __ __| |           |  /_) |     ___|             |           |
+           |   __ \   _ \  ' /  | |  / |      _ \ __ \   |      _` | __ \   __|
+           |   | | |  __/  . \  |   <  |   |  __/ |   |  |     (   | |   |\__ \
+          _|  _| |_|\___| _|\_\_|_|\_\\____|\___|_|  _| _____|\__,_|_.__/ ____/
+
+## Editing MPC global midi mapping in standalone mode how to.  
 
 I recently investigated more deeply around the "Global midi learn" to propose a less specific midi control than I did with the anyctrl.so LD_PRELOAD library.  At the beginning, I was very frustrated, because you can't "learn" global parameters or set a template file in the MPC standalone app as you can do with the MPC PC application.  
 
