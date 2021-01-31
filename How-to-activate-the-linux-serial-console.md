@@ -1,3 +1,5 @@
+**This is to access the internal serial port used for debugging.  This induces a disassembly of your MPC, which I do not recommend if you only want to access the internal system.  See instead [Enabling SSH on the MPC Live X One Force](https://github.com/TheKikGen/MPC-LiveXplore/wiki/Enabling-SSH-on-the-MPC-Live-X-one-Force)**
+
 After my hack to add 4 MIDI OUT on the MPC Live, I went a little further.
 I plugged a TTL USB serial interface into the main CPU board after opening the case (with a few cold sweats!!!).
 
