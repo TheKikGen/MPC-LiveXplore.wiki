@@ -1,3 +1,5 @@
+**An extraction and compression tool for InMusic MPC images is now available.  This article details the format of these images.**
+
 I will focus on the Windows platform here but the principle stays the same for MacOs.
 
 Beyond the hack aspect, this method can be used to restore a bricked MPC Live/X manually.
