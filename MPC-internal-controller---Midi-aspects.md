@@ -112,7 +112,7 @@ hw:1,0,1 --> MPC      = F0 47 7F 3B 51 00 20 03 0C 02 0B 05 0D 04 0E 02  | .G.;Q
                         03 0D 05 0B 09 06 0C 05 04 0A 0A 07 0B 00 08 01  | ................
                         0C 0C 0C 00 03 0F 0E F7                          | ........
 ````
-At this point, the "tap" starts to blink.  This is done by sending an led full light/dim Control Change midi message to the tap button :  
+At this point, the "tap" starts to blink.  This is done by sending a led full light/dim Control Change midi message to the tap button :  
 
 ````
 MPC      --> hw:1,0,1 = B0 35 01                                         | .5.
@@ -125,7 +125,7 @@ And that's globally all you have to know.
 All buttons are mapped as note on/off when pressed/released.  
 Check the figure at the top of that note.  
 
-You can send midi message on the command with the amidi command.  ex :  
+You can send midi message on the command line with the amidi command.  ex :  
 
 This lights the REC, OVERDUB, STOP and PLAY buttons:
 ````
