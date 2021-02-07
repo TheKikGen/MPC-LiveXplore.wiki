@@ -148,3 +148,11 @@ The MIDI is operated by a [STM32F401](https://www.st.com/en/microcontrollers-mic
 * 2x full duplex I²S up to up to 32-bit/192KHz,
 * 12-bit ADC reaching 2.4 MSPS,
 * 10 timers, 16- and 32-bit, running at up to 84 MHz
+
+Firmware images for several MPCs can be found at `usr/share/Akai/SME0/Firmware/`, named "update.dfu".  Firmware images use the DFuse format 1.0, and are flashed in DFU mode.
+````
+0000:0000 | 44 66 75 53  65 01 35 41  03 00 01 54  61 72 67 65 | DfuSe.5A...Targe
+0000:0010 | 74 00 01 00  00 00 49 6E  74 65 72 6E  61 6C 20 46 | t.....Internal F
+0000:0020 | 6C 61 73 68  00 00 00 00  00 00 00 00  00 00 00    | lash........... 
+````
+
