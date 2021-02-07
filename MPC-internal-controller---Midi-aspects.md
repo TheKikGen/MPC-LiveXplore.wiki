@@ -149,10 +149,33 @@ The MIDI is operated by a [STM32F401](https://www.st.com/en/microcontrollers-mic
 * 12-bit ADC reaching 2.4 MSPS,
 * 10 timers, 16- and 32-bit, running at up to 84 MHz
 
-Firmware images for several MPCs can be found at `usr/share/Akai/SME0/Firmware/`, named "update.dfu".  Firmware images use the DFuse format 1.0, and are flashed in DFU mode.
+Firmware images for several MPCs can be found at `usr/share/Akai/SME0/Firmware/`.  
+A Firmware image is always named "update.dfu",has the [DFuse file format](http://rc.fdr.hu/UM0391.pdf), and are flashed in DFU mode.
+The .syx and .mid files are used to switch the MPC/Force in DFU update mode.
+
 ````
 0000:0000 | 44 66 75 53  65 01 35 41  03 00 01 54  61 72 67 65 | DfuSe.5A...Targe
 0000:0010 | 74 00 01 00  00 00 49 6E  74 65 72 6E  61 6C 20 46 | t.....Internal F
 0000:0020 | 6C 61 73 68  00 00 00 00  00 00 00 00  00 00 00    | lash........... 
+````
+So, theoritecally, it is possible to modify that firmware and upload it in the controller.
+
+````
+0000:D260 | A0 70 47 2B  A0 70 47 2C  A0 70 47 00  00 00 0B 00 |  pG+ pG, pG.....
+0000:D270 | 20 4D 50 43  20 50 75 62  6C 69 63 00  00 4D 50 43 |  MPC Public..MPC
+0000:D280 | 20 50 72 69  76 61 74 65  00 4D 50 43  20 4D 49 44 |  Private.MPC MID
+0000:D290 | 49 20 50 6F  72 74 20 41  00 4D 50 43  20 4D 49 44 | I Port A.MPC MID
+0000:D2A0 | 49 20 50 6F  72 74 20 42  00 4D 50 43  20 4D 49 44 | I Port B.MPC MID
+0000:D2B0 | 49 20 50 6F  72 74 20 43  00 4D 50 43  20 4D 49 44 | I Port C.MPC MID
+0000:D2C0 | 49 20 50 6F  72 74 20 44  00 4A 61 63  6B 20 37 00 | I Port D.Jack 7.
+0000:D2D0 | 00 4A 61 63  6B 20 38 00  00 4A 61 63  6B 20 39 00 | .Jack 8..Jack 9.
+0000:D2E0 | 00 4A 61 63  6B 20 31 30  00 4A 61 63  6B 20 31 31 | .Jack 10.Jack 11
+0000:D2F0 | 00 4A 61 63  6B 20 31 32  00 4A 61 63  6B 20 31 33 | .Jack 12.Jack 13
+0000:D300 | 00 4A 61 63  6B 20 31 34  00 4A 61 63  6B 20 31 35 | .Jack 14.Jack 15
+0000:D310 | 00 4A 61 63  6B 20 31 36  00 00 00 00  00 70 B5 18 | .Jack 16.....pµ.
+0000:D320 | 49 05 46 4F  F4 80 63 01  22 A1 F1 1C  00 02 F0 8D | I.FOô.c."¡ñ...ð.
+0000:D330 | FB 14 49 4F  F4 80 63 01  22 A1 F1 1C  00 02 F0 85 | û.IOô.c."¡ñ...ð.
+0000:D340 | FB 11 4C 40  23 02 22 94  F8 26 10 28  46 FF F7 24 | û.L@#.".ø&.(Fÿ÷$
+0000:D350 | FE 94 F8 27  10 40 23 02  22 28 46 FF  F7 1D FE 94 | þ.ø'.@#."(Fÿ÷.þ.
 ````
 
