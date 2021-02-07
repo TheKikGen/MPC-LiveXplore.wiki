@@ -31,6 +31,7 @@ MPC      --> hw:1,0,0 = F0 7E 00 06 01 F7                                | .~...
 The controller will reply by saying "hi I'm a MPC Live", and will send the serial number (replaced by X in the dump below) : 
 
 ````
+                                           v---- 3B here is the identification code of the MPC LIVE
 hw:1,0,1 --> MPC      = F0 7E 00 06 02 47 3B 00 19 00 01 01 01 7F 00 00  | .~...G;.........
                         00 00 41 31 XX XX XX XX XX XX XX XX XX XX XX XX  | ..A1XXXXXXXXXXXX
                         XX 00 F7                                         | X..
