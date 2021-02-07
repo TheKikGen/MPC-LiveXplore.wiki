@@ -56,8 +56,7 @@ MPC      --> hw:1,0,0 = F0 47 7F 3B 62 00 01 65 F7 F0 47 7F 3B 64 00 03  | .G.;b
                         F0 47 7F 3B 63 00 03 01 00 00 F7 F0 47 7F 3B 41  | .G.;c.......G.;A
                         00 00 F7 F0 7E 00 06 01 F7                       | ....~....
 ````
-Then MPC asks an ACK with the universal sysex `F0 7E 00 06 01 F7` and again an identity request,  
-and some more pad settings, with default colors :
+Then MPC asks again an identity request, and sends some more pad settings, with default colors :
   
 ````
 hw:1,0,1 --> MPC      = F0 47 7F 3B 64 00 03 00 01 01 F7 F0 47 7F 3B 64  | .G.;d.......G.;d
