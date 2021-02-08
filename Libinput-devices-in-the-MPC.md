@@ -1,3 +1,5 @@
+
+````
 libinput list-devices
 Device:           ILI2116 Touchscreen
 Kernel:           /dev/input/event0
@@ -34,3 +36,4 @@ Click methods:    none
 Disable-w-typing: n/a
 Accel profiles:   n/a
 Rotation:         n/a
+````
