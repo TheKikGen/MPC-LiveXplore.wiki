@@ -14,7 +14,7 @@ The Akai Force is a great music creation instrument and brings a very cool user 
 
 ***
 
-You will find the source of the c LD_PRELOAD library here : https://github.com/TheKikGen/MPC-LiveXplore/blob/master/src/preload_libs/tkgl_iamforcectrl.c
+You will find the source of the c LD_PRELOAD library [here.](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/src/preload_libs/tkgl_iamforcectrl.c)
 
 3 things were done to reach that goal: 
 
