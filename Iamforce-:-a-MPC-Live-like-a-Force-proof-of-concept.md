@@ -12,6 +12,8 @@ This Proof of Concept shows how an AKAI MPC Live and a hacked Midiplus Smartpad 
 
 The Akai Force is a great music creation instrument and brings a very cool user experience.
 
+[![tkglctrl video](https://img.youtube.com/vi/fVG7otydEA0/0.jpg)](https://www.youtube.com/watch?v=fVG7otydEA0)
+
 ***
 
 3 things were done to reach that goal: 
