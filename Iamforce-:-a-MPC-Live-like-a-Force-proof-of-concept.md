@@ -55,7 +55,7 @@ See :
 
 As the [Kikpad](https://github.com/TheKikGen/kikpad/blob/master/mod_kikpad_MPCForce.h) is connected to the MPC application thanks to our virtual ports, it is possible to send and receive midi messages as the MPC controller it self.  
  
-First, [midi messages corresponding] to pads and buttons must be implemented. Then as a receiver, the Kikpad must interpret sysex, or some special midi messages sent by the application, notably to show the right pads colors or to make a "tap tempo" led blinking.
+First, midi messages corresponding to pads and buttons must be implemented. Then as a receiver, the Kikpad must interpret sysex, or some special midi messages sent by the application, notably to show the right pads colors or to make a "tap tempo" led blinking.
 See : 
 * The [sysex-parse](https://github.com/TheKikGen/kikpad/blob/c8c4c2a0473fca5ba9c7368ae249c006463a13ce/mod_kikpad_MPCForce.h#L232) function
 * [The blinking tap tempo](https://github.com/TheKikGen/kikpad/blob/c8c4c2a0473fca5ba9c7368ae249c006463a13ce/mod_kikpad_MPCForce.h#L263)
