@@ -14,13 +14,13 @@ The Akai Force is a great music creation instrument and brings a very cool user 
 
 ***
 
-You will find the source of the c LD_PRELOAD library [here.](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/src/preload_libs/tkgl_iamforcectrl.c)
-
 3 things were done to reach that goal: 
 
 1. hook up to Alsa APIs to reconfigure the Public and Private ports not accessibles from external applications
 1. change hardware ids on the fly in sysex and in the system it-self
 1. write a specific [Kikpad](https://github.com/TheKikGen/kikpad) firmware  for the Smartpad to interpret MPC sysex  
+
+You will find the source of the "tkgl_iamforcectrl" LD_PRELOAD library [here.](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/src/preload_libs/tkgl_iamforcectrl.c)
 
 ## Hooking to Alsa APIs
 
