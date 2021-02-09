@@ -37,7 +37,7 @@ See :
 
 ## Change hardware Ids in the fly
 
-Hardware type is checked in 2 ways at any time by the MPC standalone application : by reading the product code at `/sys/firmware/devicetree/base/inmusic,product-code`, and with a midi [identity request universal sysex message] (https://github.com/TheKikGen/MPC-LiveXplore/wiki/MPC-internal-controller---Midi-aspects) sent to the controller.  If you tap on only one of these 2 identification mecanisms,  either the application will switch to a classic "MPC" mode, or you won't be able to use the pads, because the application "knows" that you are not using the right controller.
+Hardware type is checked in 2 ways at any time by the MPC standalone application : by reading the product code at `/sys/firmware/devicetree/base/inmusic,product-code`, and with a midi [identity request universal sysex message](https://github.com/TheKikGen/MPC-LiveXplore/wiki/MPC-internal-controller---Midi-aspects) sent to the controller.  If you tap on only one of these 2 identification mecanisms,  either the application will switch to a classic "MPC" mode, or you won't be able to use the pads, because the application "knows" that you are not using the right controller.
 
 Again, Alsa "snd_rawmidi_write" and "snd_rawmidi_read" are hooked with ld_preload, in "man in the middle" approach, to transform on the fly the sysex header from Force to MPC, and vice versa, so the flow is coherent in the 2 directions.  
 
