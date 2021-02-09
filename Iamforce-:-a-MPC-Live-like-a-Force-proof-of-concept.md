@@ -1,27 +1,56 @@
 # IAMForce
 
 This Proof of Concept shows how an AKAI MPC Live and a hacked Midiplus Smartpad can be mutated to simulate a Force controller.  
-Even if this project was technically challenging, believe me, the original Akai Force product offers much more comfort for almost the same price...one less tinkering  !! The Akai Force is a great music creation instrument and brings a very cool user experience.
+Even if this project was technically challenging, believe me, the original Akai Force product offers much more comfort for almost the same price...one less tinkering  !!   
+
+The Akai Force is a great music creation instrument and brings a very cool user experience.
+
+***
 
 You will find the source of the c LD_PRELOAD library here : https://github.com/TheKikGen/MPC-LiveXplore/blob/master/src/preload_libs/tkgl_iamforcectrl.c
 
-3 things had to be done to reach this goal: 
+3 things were done to reach that goal: 
 
-1. hook up to Alsa APIs to reconfigure the Public and Private ports no accessible from external application
+1. hook up to Alsa APIs to reconfigure the Public and Private ports not accessibles from external applications
 1. change hardware ids on the fly in sysex and in the system it-self
-1. write a specific [Kikpad](https://github.com/TheKikGen/kikpad) firmware  for the Smartpad to interpret MPC sysex, and manage colors 
+1. write a specific [Kikpad](https://github.com/TheKikGen/kikpad) firmware  for the Smartpad to interpret MPC sysex  
 
 ## Hooking to Alsa APIs
 
-MPC internal midi ports are opened as rawmidi, inducing an exclusive access to these ports. First,  3 virtuals "rawmidi" ports were created, 
-then the snd_rawmidi_open Alsa function was "hooked" with a specific one, waiting for the right port name and simply gave it our virtual port when matching.  
+MPC internal midi ports are opened as "rawmidi", inducing an exclusive access. It is therefore impossible to access it as long as the application owns it.  First,  3 virtuals "rawmidi" ports are created, and thanks to a "hooked" snd_rawmidi_open Alsa function, waiting for the right port name, hardware "Public" and "Private" ports are replaced by our virtual ports handles.  
 
-Once the virtual ports were opened instead of their physical equivalent, it was necessary to reconnect them via Alsa sequencer to the real physical ports so that the midi messages circulate.  This was done with a function that does roughly the same thing as the Alsa command line utility 'aconnect'. 
+Once the virtual ports are opened instead of their physical equivalent, it is necessary to reconnect them via Alsa sequencer to the hardware layer so that the midi messages circulate.  This is done with a "aconnect" function that does roughly the same thing as the Alsa command line utility 'aconnect'. 
  
-Hopefully, creating a rawmidi virtual port uses the Alsa sequencer, and consequently, the port is not open in exclusive mode. So it is possible to connect a second midi device to it : the Kikpad.
+Hopefully, creating a rawmidi virtual port uses the Alsa sequencer, and consequently, the port is not open in exclusive mode. So that permits to connect a second midi device : the Kikpad it self.
+
+See : 
+* the ["tkgl_init"](https://github.com/TheKikGen/MPC-LiveXplore/blob/7211446aa2a0d8cc1ae6db16e4eab32750b3ccb5/src/preload_libs/tkgl_iamforcectrl.c#L325) function.
+* the [hooked snd_rawmidi_open](https://github.com/TheKikGen/MPC-LiveXplore/blob/7211446aa2a0d8cc1ae6db16e4eab32750b3ccb5/src/preload_libs/tkgl_iamforcectrl.c#L481)
+
 
 ## Change hardware Ids in the fly
 
-Hardware type is checked 2 times by the MPC : in the /sys/firmware/devicetree/base/inmusic,product-code, and with an identity request sysex message.  If you change only one of these 2 identification mecanisms,  either the application will switch to classic "MPC" mode, or you won't be able to use the pads, because the application "knows" that you are not using the right controller.
+Hardware type is checked in 2 ways at any time by the MPC standalone application : by reading the product code at `/sys/firmware/devicetree/base/inmusic,product-code`, and with a midi [identity request universal sysex message] (https://github.com/TheKikGen/MPC-LiveXplore/wiki/MPC-internal-controller---Midi-aspects) sent to the controller.  If you tap on only one of these 2 identification mecanisms,  either the application will switch to a classic "MPC" mode, or you won't be able to use the pads, because the application "knows" that you are not using the right controller.
 
-This was done again by hooking snd_rawmidi_write and snd_rawmidi_read, as a "man in the middle" to transform on the fly the sysex header from Force to MPC, and vice versa, so the flow is coherent in the 2 directions.  Then, the system "open64" and "read" functions were hooked to listen for an access to the "inmusic,product-code", and and when the time comes, the product code of the Force was forced as the read function return, instead of the MPC live one.
+Again, Alsa "snd_rawmidi_write" and "snd_rawmidi_read" are hooked with ld_preload, in "man in the middle" approach, to transform on the fly the sysex header from Force to MPC, and vice versa, so the flow is coherent in the 2 directions.  
+
+Concerning product code : the system "open64" and "read" functions are hooked too listening for an access to the "inmusic,product-code" file mentioned above.  The "read" function is then forced to return the Force id, instead of reading the true MPC Live product on the filesystem.
+
+See :
+* [snd_ramidi_read and snd_rawmidi_write](https://github.com/TheKikGen/MPC-LiveXplore/blob/7211446aa2a0d8cc1ae6db16e4eab32750b3ccb5/src/preload_libs/tkgl_iamforcectrl.c#L515) hooked functions
+* [open64](https://github.com/TheKikGen/MPC-LiveXplore/wiki/MPC-internal-controller---Midi-aspects) hooked function
+* [read](https://github.com/TheKikGen/MPC-LiveXplore/blob/7211446aa2a0d8cc1ae6db16e4eab32750b3ccb5/src/preload_libs/tkgl_iamforcectrl.c#L634) hooked function
+
+
+## Kikpad Firmware
+
+As the [Kikpad](https://github.com/TheKikGen/kikpad/blob/master/mod_kikpad_MPCForce.h) is connected to the MPC application thanks to our virtual ports, it is possible to send and receive midi messages as the MPC controller it self.  
+ 
+First, [midi messages corresponding] to pads and buttons must be implemented. Then as a receiver, the Kikpad must interpret sysex, or some special midi messages sent by the application, notably to [show the right pads colors]() or the tap tempo.
+See : 
+* The [sysex-parse](https://github.com/TheKikGen/kikpad/blob/c8c4c2a0473fca5ba9c7368ae249c006463a13ce/mod_kikpad_MPCForce.h#L232) function
+* [The blinking tap tempo](https://github.com/TheKikGen/kikpad/blob/c8c4c2a0473fca5ba9c7368ae249c006463a13ce/mod_kikpad_MPCForce.h#L263)
+* The [ForcePadSend](https://github.com/TheKikGen/kikpad/blob/c8c4c2a0473fca5ba9c7368ae249c006463a13ce/mod_kikpad_MPCForce.h#L190) that sends pads midi message  
+
+
+I hope these few hacking techniques will have interested you, but don't forget also to use your MPC to make music (or buy a Raspberry PI :-) ) !
