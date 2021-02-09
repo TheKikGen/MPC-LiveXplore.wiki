@@ -8,8 +8,7 @@
 
 # IAMForce
 
-This Proof of Concept shows how an AKAI MPC Live and a hacked Midiplus Smartpad can be mutated to simulate a Force controller.  
-Even if this project was technically challenging, believe me, the original Akai Force product offers much more comfort for almost the same price...one less tinkering  !!   
+This Proof of Concept shows how an AKAI MPC Live and a hacked Midiplus Smartpad can be mutated to simulate a Force controller.  Even if this project was technically challenging, believe me, the original Akai Force product offers much more comfort for almost the same price...one less tinkering  !!   
 
 The Akai Force is a great music creation instrument and brings a very cool user experience.
 
