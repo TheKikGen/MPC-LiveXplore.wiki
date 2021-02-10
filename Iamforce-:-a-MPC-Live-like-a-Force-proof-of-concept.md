@@ -37,7 +37,7 @@ See :
 * the [hooked snd_rawmidi_open](https://github.com/TheKikGen/MPC-LiveXplore/blob/7211446aa2a0d8cc1ae6db16e4eab32750b3ccb5/src/preload_libs/tkgl_iamforcectrl.c#L481)
 
 
-## Change hardware ids in the fly
+## Change hardware ids on the fly
 
 Hardware type is checked in 2 ways at any time by the MPC standalone application : by reading the product code at `/sys/firmware/devicetree/base/inmusic,product-code`, and with a midi [identity request universal sysex message](https://github.com/TheKikGen/MPC-LiveXplore/wiki/MPC-internal-controller---Midi-aspects) sent to the controller.  If you tap on only one of these 2 identification mecanisms,  either the application will switch to a classic "MPC" mode, or you won't be able to use the pads, because the application "knows" that you are not using the right controller.
 
