@@ -14,8 +14,6 @@ syr827
 hym8563
 # cat /sys/bus/i2c/devices/0-005a/name
 act8846
-# cat /sys/bus/i2c/devices/0-002d/name
-cat: can't open '/sys/bus/i2c/devices/0-002d/name': No such file or directory
 # cat /sys/bus/i2c/devices/1-002d/name
 usb5537b
 # cat /sys/bus/i2c/devices/3-000b/name
