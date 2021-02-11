@@ -10,6 +10,8 @@ I recently investigated more deeply around the "Global midi learn" to propose a 
 
 But if you define yourself the global mapping in the MPC application or even with the free MPC Beats application (CTRL + SHIFT + L), you can export this mapping to a "xmm" file.  You can eventually use one of the factory predefined templates provided for several midi controller manufacturers.
 
+![](https://scontent-cdg2-1.xx.fbcdn.net/v/t1.0-9/139833095_1137765223319562_6624153262342064811_n.jpg?_nc_cat=107&ccb=3&_nc_sid=825194&_nc_ohc=rzKGdG3QT_4AX_oQ9xC&_nc_ht=scontent-cdg2-1.xx&oh=7aedc96b48baffeb97d9346cb640b089&oe=604A0AE2)
+
 Once you have a custom mapping file, copy it on your MPC internal sd-card at : 
  
 `/media/az01-internal-sd/MPC Documents/Midi Learn/ `
