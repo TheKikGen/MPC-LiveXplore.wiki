@@ -38,13 +38,13 @@ hw:1,0,1 --> MPC      = F0 7E 00 06 02 47 3B 00 19 00 01 01 01 7F 00 00  | .~...
 ````
 
 The reply can be parsed as follow :  
-    Identity reply : F0 7E 00 06 02
-    ManufacturerID : 47 (Akai)
-    ProductID      : 3B (MPC Live)
-    DeviceID       : 7F (none)
-    FWVersion      : 01.11
-    Reserved       : 00000000
-    Serial# data   : XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    Identity reply : F0 7E 00 06 02  
+    ManufacturerID : 47 (Akai)  
+    ProductID      : 3B (MPC Live)  
+    DeviceID       : 7F (none)  
+    FWVersion      : 01.11  
+    Reserved       : 00000000  
+    Serial# data   : XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  
 
 Then, the software sends some color pads initialization to set all pads to "black" :
 ````
