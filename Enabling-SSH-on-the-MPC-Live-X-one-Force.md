@@ -37,7 +37,7 @@ No password is required.  The "root" account is obviously root, so be careful wh
 
 ## And now ?
 
-I recommend to windows users to install the [WinSCP](https://winscp.net/eng/download.php) software, that will allow you to "explore" the MPC directories. Linux and Mac users can enter directly the stfp url in the file browser e.g. in Thunar :  `sftp://root@192.168.x.y` 
+I recommend to windows users to install the [WinSCP](https://winscp.net/eng/download.php) software, that will allow you to "explore" the MPC directories. Linux and Mac users can enter directly the stfp url in the file browser e.g. in Thunar or Finder :  `sftp://root@192.168.x.y` 
 
 The root directory is read only but you can write on internal/external sdcard or any usb disk. 
 You will find them at "/media" 
