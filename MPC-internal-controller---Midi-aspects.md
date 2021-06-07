@@ -220,6 +220,24 @@ I successfully updated that board with the MPC Live firmware :
 
 ![Black Pill](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXQMHfGUhSBepSEo5Q4-uW1-1vcmlr15RpVNa4XOMb4G4V6akt98yPPyDMlgGGB0iNx-6PPyNi&usqp=CAc)
 ````
+# dfu-util -l
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+Found DFU: [0483:df11] ver=2200, devnum=8, cfg=1, intf=0, path="2-1.1", alt=3, name="@Device Feature/0xFFFF0000/01*004 e", serial="3988389A3034"
+Found DFU: [0483:df11] ver=2200, devnum=8, cfg=1, intf=0, path="2-1.1", alt=2, name="@OTP Memory /0x1FFF7800/01*512 e,01*016 e", serial="3988389A3034"
+Found DFU: [0483:df11] ver=2200, devnum=8, cfg=1, intf=0, path="2-1.1", alt=1, name="@Option Bytes  /0x1FFFC000/01*016 e", serial="3988389A3034"
+Found DFU: [0483:df11] ver=2200, devnum=8, cfg=1, intf=0, path="2-1.1", alt=0, name="@Internal Flash  /0x08000000/04*016Kg,01*064Kg,01*128Kg", serial="3988389A3034"
+Found Runtime: [09e8:203b] ver=0111, devnum=4, cfg=1, intf=3, path="2-1.5", alt=0, name="MPC Live Audio DFU", serial="UNKNOWN"
+Found Runtime: [09e8:203b] ver=0111, devnum=4, cfg=1, intf=3, path="2-1.5", alt=0, name="MPC Live Audio DFU", serial="UNKNOWN"
+# PLATFORM_LOWER=$(cat /sys/firmware/devicetree/base/compatible | cut -f2 -d ',' | grep "acv\|ada")
+# PLATFORM_UPPER=$(echo ${PLATFORM_LOWER}| tr '[:lower:]' '[:upper:]')
+# echo $PLATFORM_UPPER
+ACV8
 # dfu-util -a 0 -D /usr/share/Akai/SME0/Firmware/${PLATFORM_UPPER}/update.dfu || abort "Could not perform dfu update"
 dfu-util 0.9
 
