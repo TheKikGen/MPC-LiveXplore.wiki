@@ -215,4 +215,40 @@ Found DFU: [0483:df11] ver=2200, devnum=10, cfg=1, intf=0, path="2-1.6", alt=1, 
 Found DFU: [0483:df11] ver=2200, devnum=10, cfg=1, intf=0, path="2-1.6", alt=0, name="@Internal Flash  /0x08000000/04*016Kg,01*064Kg,01*128Kg", serial="35xxxxxxxxxx"
 # 
 ````
+The black mini board has the same uC (STM32F401) than the MPC Live controller.  I successfully updated that board with the MPC Live firmware :
+
+````
+# dfu-util -a 0 -D /usr/share/Akai/SME0/Firmware/${PLATFORM_UPPER}/update.dfu || abort "Could not perform dfu update"
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+Match vendor ID from file: 0483
+Match product ID from file: df11
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuERROR, status = 10
+dfuERROR, clearing status
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+file contains 1 DFU images
+parsing DFU image 1
+Target name: Internal Flash
+image for alternate setting 0, (1 elements, total size = 98312)
+parsing element 1, address = 0x08008000, size = 98304
+Download        [=========================] 100%        98304 bytes
+Download done.
+done parsing DfuSe file
+
+
+
 
