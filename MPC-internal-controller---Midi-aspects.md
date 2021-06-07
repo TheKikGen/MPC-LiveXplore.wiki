@@ -215,8 +215,9 @@ Found DFU: [0483:df11] ver=2200, devnum=10, cfg=1, intf=0, path="2-1.6", alt=1, 
 Found DFU: [0483:df11] ver=2200, devnum=10, cfg=1, intf=0, path="2-1.6", alt=0, name="@Internal Flash  /0x08000000/04*016Kg,01*064Kg,01*128Kg", serial="35xxxxxxxxxx"
 # 
 ````
-The black mini board has the same uC (STM32F401) than the MPC Live controller.  I successfully updated that board with the MPC Live firmware :
+The "black pill" mini board has the same uC (STM32F401) than the MPC Live controller.  I successfully updated that board with the MPC Live firmware :
 
+![Black Pill](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXQMHfGUhSBepSEo5Q4-uW1-1vcmlr15RpVNa4XOMb4G4V6akt98yPPyDMlgGGB0iNx-6PPyNi&usqp=CAc)
 ````
 # dfu-util -a 0 -D /usr/share/Akai/SME0/Firmware/${PLATFORM_UPPER}/update.dfu || abort "Could not perform dfu update"
 dfu-util 0.9
@@ -248,7 +249,7 @@ parsing element 1, address = 0x08008000, size = 98304
 Download        [=========================] 100%        98304 bytes
 Download done.
 done parsing DfuSe file
-
+````
 
 
 
