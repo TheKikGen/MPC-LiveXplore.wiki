@@ -187,7 +187,7 @@ So, theoritecally, it is possible to modify that firmware and upload it in the c
 0000:D340 | FB 11 4C 40  23 02 22 94  F8 26 10 28  46 FF F7 24 | û.L@#.".ø&.(Fÿ÷$
 0000:D350 | FE 94 F8 27  10 40 23 02  22 28 46 FF  F7 1D FE 94 | þ.ø'.@#."(Fÿ÷.þ.
 ````
-MPC Live controller switched to DFU mode : 
+MPC Live controller switched to DFU mode ( F0 47 00 3B 72 00 00 F7) : 
 
 ````
 # PLATFORM_LOWER=$(cat /sys/firmware/devicetree/base/compatible | cut -f2 -d ',' | grep "acv\|ada")
