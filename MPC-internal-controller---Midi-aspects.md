@@ -187,4 +187,32 @@ So, theoritecally, it is possible to modify that firmware and upload it in the c
 0000:D340 | FB 11 4C 40  23 02 22 94  F8 26 10 28  46 FF F7 24 | û.L@#.".ø&.(Fÿ÷$
 0000:D350 | FE 94 F8 27  10 40 23 02  22 28 46 FF  F7 1D FE 94 | þ.ø'.@#."(Fÿ÷.þ.
 ````
+MPC Live controller switched to DFU mode : 
+
+````
+# PLATFORM_LOWER=$(cat /sys/firmware/devicetree/base/compatible | cut -f2 -d ',' | grep "acv\|ada")
+# echo $PLATFORM_LOWER
+acv8
+# PLATFORM_UPPER=$(echo ${PLATFORM_LOWER}| tr '[:lower:]' '[:upper:]')
+# echo $PLATFORM_UPPER
+ACV8
+# systemctl stop inmusic-mpc
+# amidi --port "hw:1,0,1" --send /usr/share/Akai/SME0/Firmware/${PLATFORM_UPPER}/SysEx/DfuUpdate${PLATFORM_UPPER}.syx || abort "Could not enter
+in dfu update mode"
+# dfu-util -l
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+Found Runtime: [09e8:203b] ver=0111, devnum=4, cfg=1, intf=3, path="2-1.5", alt=0, name="MPC Live Audio DFU", serial="UNKNOWN"
+Found Runtime: [09e8:203b] ver=0111, devnum=4, cfg=1, intf=3, path="2-1.5", alt=0, name="MPC Live Audio DFU", serial="UNKNOWN"
+Found DFU: [0483:df11] ver=2200, devnum=10, cfg=1, intf=0, path="2-1.6", alt=3, name="@Device Feature/0xFFFF0000/01*004 e", serial="35xxxxxxxxxx"
+Found DFU: [0483:df11] ver=2200, devnum=10, cfg=1, intf=0, path="2-1.6", alt=2, name="@OTP Memory /0x1FFF7800/01*512 e,01*016 e", serial="35xxxxxxxxxx"
+Found DFU: [0483:df11] ver=2200, devnum=10, cfg=1, intf=0, path="2-1.6", alt=1, name="@Option Bytes  /0x1FFFC000/01*016 e", serial="35xxxxxxxxxx"
+Found DFU: [0483:df11] ver=2200, devnum=10, cfg=1, intf=0, path="2-1.6", alt=0, name="@Internal Flash  /0x08000000/04*016Kg,01*064Kg,01*128Kg", serial="35xxxxxxxxxx"
+# 
+````
 
