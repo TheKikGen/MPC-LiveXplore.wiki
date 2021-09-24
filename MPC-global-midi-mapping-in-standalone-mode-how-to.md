@@ -59,7 +59,7 @@ NB : you need to [unlock the SSH access](https://github.com/TheKikGen/MPC-LiveXp
 
 ## XMM mapping file format
 
-This a xml formatted file. Each mapping is declared within a "pairing" tag.  
+This is a xml formatted file. Each mapping is declared within a "pairing" tag.  
 - Target_ Target_control is the number of the control to be mapped
 - Mapping_ Mapping_type : not totally clear yet : 1 for note, 2 for CC, 0 means no mapping
 - Mapping_channel : the midi channel
