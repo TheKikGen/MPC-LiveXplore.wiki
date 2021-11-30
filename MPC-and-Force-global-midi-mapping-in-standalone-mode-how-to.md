@@ -45,7 +45,7 @@ e.g. for a Launchpad Mk2 :
   <VALUE name="MidiLearnPreviousMapping" val="/usr/share/Akai/SME0/Midi Learn/Novation Launchpad Mk2.xmm"/>
 ``` 
 
-Finally, you need to reboot you MPC.  
+Finally, you need to reboot you MPC / Force.  
 
 Important : you must highlight the "Control" box for your controller in the midi settings.  
 
