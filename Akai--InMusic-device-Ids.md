@@ -19,6 +19,7 @@
 * ACVB MPC Live Mk II
 * ACVF MPC Studio 2
 * ACVM (MPC Keys ?)
+* ACVS ?
 * ADA2 Force 
 * ACVK (Force Keys ?)
 * JP07 SC5000 PRIME
