@@ -19,7 +19,7 @@
 * ACVB MPC Live Mk II
 * ACVF MPC Studio 2
 * ACVM (MPC Keys ?)
-* ACVS ?
+* ACVS (MPC desktop in remote mirroring mode ?)
 * ADA2 Force 
 * ACVK (Force Keys ?)
 * JP07 SC5000 PRIME
