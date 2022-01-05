@@ -8,6 +8,7 @@
 
 # Custom arp patterns in standalone mode step by step
 
+(Quick way at the bottom of that page)
 First, you need to update your MPC/Force with a modified image enabling SSH.  
 Check the top of the [home page of this site](https://github.com/TheKikGen/MPC-LiveXplore).
 
@@ -46,9 +47,8 @@ As shown above, simply enter "yes" to trust your MPC as a SSH server, and you wi
 005-Chord-Dance 03.mid
 (etc...)
 ``` 
-
 The MPC root file system is mounted as read only, so we can't copy directly files to that directory.  
-We must first remount the file system as read write, but before, it is necessary to stop the MPC application.
+We must first remount the file system as read write, but before, it is necessary to stop the MPC application. 
 (replace the IP addr with yours) 
 
 ``` 
@@ -91,7 +91,7 @@ C:\Users\TheKikGen>ssh root@192.168.1.25 systemctl restart inmusic-mpc
 C:\Users\TheKikGen>
 ``` 
 
-* Custom Arp patterns : the Quick Guide (I assume you have enabled SSH on your MPC/Force)
+# Custom Arp patterns : the Quick way (I assume you have enabled SSH on your MPC/Force)
 ``` 
 ssh root@(Your MPC Ip addr) systemctl stop inmusic-mpc
 ssh root@(Your MPC Ip addr) mount remount -o rw,remount /
