@@ -6,7 +6,7 @@
 
 
 
-# Custom arp patterns in standalone mode step by stepp
+# Custom arp patterns in standalone mode step by step
 
 First, you need to update your MPC/Force with a modified image enabling SSH.  
 Check the top of the [home page of this site](https://github.com/TheKikGen/MPC-LiveXplore).
