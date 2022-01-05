@@ -91,7 +91,10 @@ C:\Users\TheKikGen>ssh root@192.168.1.25 systemctl restart inmusic-mpc
 C:\Users\TheKikGen>
 ``` 
 
-# Custom Arp patterns : the Quick way (I assume you have enabled SSH on your MPC/Force)
+# Custom Arp patterns : the Quick way
+
+I assume you have enabled SSH on your MPC/Force.
+
 ``` 
 ssh root@(Your MPC Ip addr) systemctl stop inmusic-mpc
 ssh root@(Your MPC Ip addr) mount remount -o rw,remount /
