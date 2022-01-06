@@ -22,7 +22,7 @@ Go to the settings and connect your MPC to your WIFI network.
 Once connected, you will need its IP address (something like 192.168.1.25).  
 Your router will be able to give it to you.  
 
-One you get ypur MPC's IP address, open a command line terminal (under Windows enter "cmd" in the search bar), and enter :
+Once you get your MPC's IP address, open a command line terminal (under Windows enter "cmd" in the search bar), and enter :
 ``` 
 c:\Users\TheKikGen>ssh root@(your MPC IP) ls '/usr/share/Akai/SME0/Arp Patterns'
 ``` 
