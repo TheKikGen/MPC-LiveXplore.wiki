@@ -8,7 +8,8 @@
 
 # Custom arp patterns in standalone mode step by step
 
-(Quick way at the bottom of that page)
+(Quick way at the bottom of that page). 
+
 First, you need to update your MPC/Force with a modified image enabling SSH.  
 Check the top of the [home page of this site](https://github.com/TheKikGen/MPC-LiveXplore).
 
