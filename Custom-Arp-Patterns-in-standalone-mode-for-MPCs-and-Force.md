@@ -98,9 +98,17 @@ I assume you have enabled SSH on your MPC/Force.
 
 ``` 
 ssh root@(Your MPC Ip addr) systemctl stop inmusic-mpc
+``` 
+``` 
 ssh root@(Your MPC Ip addr) mount remount -o rw,remount /
+``` 
+``` 
 scp "(your local patterns directory)\*.mid" "root@(Your MPC Ip addr):'/usr/share/Akai/SME0/Arp Patterns/'"
+``` 
+``` 
 ssh root@(Your MPC Ip addr) mount remount -o ro,remount /
+``` 
+``` 
 ssh root@(Your MPC Ip addr) systemctl restart inmusic-mpc
 ``` 
 
