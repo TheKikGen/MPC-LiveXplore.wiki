@@ -76,10 +76,9 @@ Part    Start LBA       End LBA         Name
 2. env : uboot environnement variables (text file)
 3. uboot : the main bootloader used to mount the system partition and launch the Linux kernel 
 4. splash : splash screen (Linux frame buffer RGB format)
-5. recoverysplash : the red recovery "update mode" screen (Linux frame buffer RGB format)
+5. recoverysplash : the red recovery "update mode" screen (Linux frame buffer BRGA format - 800x1280 32bits depth)
 6. rootfs : the linux ext4 file system, containing the MPC executable
 7. data : used to store MPC settings and internal expansions and demo/user projects.
-
 mmc hwpartition checks the HARDWARE emmc partioning. Do not play with other options of this **very dangerous and unreversible** command !
 ```
 => mmc hwpartition check
@@ -116,8 +115,36 @@ name=data,size=0,uuid=9dd41a93-59ad-4908-833a-9bf00af5b60e;
 /dev/mmcblk2p7: LABEL="az01-internal" UUID="e683aba9-6c41-4270-bed7-7f239ab8ac68" TYPE="ext4" PARTLABEL="data" PARTUUID="931ad49d-ad59-0849-833a-9bf00af5b60e"
 /dev/mmcblk0: PTTYPE="dos"
 /dev/mmcblk0p1: UUID="6df1ed3a-f152-49ee-b7de-b3d9662ca920" TYPE="ext4"
-/dev/sda1: LABEL="MPCLIVE500" UUID="9715-EFA7" TYPE="exfat" PTTYPE="dos" PARTUUID="a657bf9e-5d4d-4cfe-871c-45d80edfe72c"
 ```
+# Mount points vs partitions
+
+* Root file system / : type ext4 (ro,relatime)
+* Devices : devtmpfs on /dev type devtmpfs 
+* Sys : sysfs on /sys type sysfs 
+* proc on /proc type proc
+* tmpfs on /dev/shm type tmpfs rw
+* devpts on /dev/pts type devpts rw
+* /run : tmpfs on /run type tmpfs (rw,nosuid,nodev,mode=755)
+* tmpfs on /sys/fs/cgroup type tmpfs (ro,nosuid,nodev,noexec,mode=755)
+* cgroup2 on /sys/fs/cgroup/unified type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate)
+* cgroup on /sys/fs/cgroup/systemd type cgroup (rw,nosuid,nodev,noexec,relatime,xattr,name=systemd)
+* cgroup on /sys/fs/cgroup/debug type cgroup (rw,nosuid,nodev,noexec,relatime,debug)
+* cgroup on /sys/fs/cgroup/cpu,cpuacct type cgroup (rw,nosuid,nodev,noexec,relatime,cpu,cpuacct)
+* cgroup on /sys/fs/cgroup/freezer type cgroup (rw,nosuid,nodev,noexec,relatime,freezer)
+* tmpfs on /etc/machine-id type tmpfs (ro,mode=755)
+* tmpfs on /media type tmpfs (rw)
+* debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+* tmpfs on /tmp type tmpfs (rw,nosuid,nodev)
+* fusectl on /sys/fs/fuse/connections type fusectl (rw,nosuid,nodev,noexec,relatime)
+* configfs on /sys/kernel/config type configfs (rw,nosuid,nodev,noexec,relatime)
+* Internal configuration (etc overlay) : /dev/mmcblk2p7 on /media/az01-internal type ext4 (rw,relatime)
+* overlay on /etc type overlay (rw,relatime,lowerdir=/etc,upperdir=/media/az01-internal/system/etc/overlay,workdir=/media/az01-internal/system/etc/.work)
+* overlay on /var type overlay (rw,relatime,lowerdir=/var,upperdir=/media/az01-internal/system/var/overlay,workdir=/media/az01-internal/system/var/.work)
+* Internal sd card : /dev/mmcblk0p1 on /media/az01-internal-sd type ext4 (rw,relatime)
+
+
+# More on partitions
+
 The fdisk command shows all disks partitoning, including external sdcard, and or hard disk.
 
 ```
@@ -164,14 +191,20 @@ Device     Start       End   Sectors   Size Type
 /dev/sda1   2048 976773134 976771087 465.8G Microsoft basic data
 #
 ```
-
 It is possible to dump the recovery spash screen directly to the framebuffer. The MPC application must be stopped before.
 
 ```
+
 # systemctl stop inmusic-mpc
 # cat /dev/mmcblk2p5 /dev/fb0
 # systemctl start inmusic-mpc
 ```
+
+
+
+
+
+
 gdisk command result for the internal emmc :
 
 ```
