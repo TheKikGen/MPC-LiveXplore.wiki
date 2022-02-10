@@ -70,11 +70,6 @@ I was also able to decode all the MIDI messages of the controller in "internal" 
 This opens up some interesting perspectives!
 
 
-If you want to use SSH instead of opening your MPC, you can download 2.8 img here :
-https://drive.google.com/drive/folders/1ZZVQT1f-D156KYx1DKEsKCp6KV2snpqq?usp=sharing
-
-and 3.0.4 Force img here :
-https://drive.google.com/drive/folders/1Pdj-liZmR5Pa0Qy9Dcj_nF7q-TXS1D4Y?usp=sharing
 
 
 
