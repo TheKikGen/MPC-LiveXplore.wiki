@@ -66,6 +66,19 @@ This is a xml formatted file. Each mapping is declared within a "pairing" tag.
 - Mapping_data1 / Mapping_Control : midi value 1 / value 2 
 - Mapping_control 1-7 = Toggle button, Momentary button, fixed button, note, abs cc, cc rel offset, rel cc 2's complement
 
+Target_control=     (items correspond to the list of possible target mappings in the MPC software)
+Mapping_ Mapping_type=      (I think this is enable/or disabled)
+Mapping_channel=		(your controllers MIDI Channel)
+Mapping_data1=		(your controllers MIDI Control Change#)
+Mapping_control=		(Your controller' type)
+                                        		Toggle button=1 
+                                        	Momentary=2 
+                                        	Fixed=3
+                                        	Note=4
+                                        	Abs CC=5
+                                        	Rel CC offset=6
+                                        	Rel CC offset 2s complement=7                                        
+Mapping_reverse=		(this is the flip)
 ````````
 <?xml version="1.0" encoding="UTF-8"?>
 
