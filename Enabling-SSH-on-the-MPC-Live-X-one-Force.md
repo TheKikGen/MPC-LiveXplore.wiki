@@ -47,7 +47,7 @@ The hack is permanent (until you update again).
 
 ## SSH in a nutshell
 
-You probably just activate the SSH server in your MPC, so it seems important to give you some explanations in a few lines what SHH is.
+You probably just activated the SSH server in your MPC, so it seems important to give you some explanations in a few lines what SSH is.
 
 SSH stands for "Secure Socket Shell". It is a network protocol, by far more complex than Telnet, the old unsecured method to access remotely to a server.  SSH has a strong level of security by offering communications encryption and authentication.  
 
