@@ -3,7 +3,7 @@
 This analysis concerns mainly the MPC Live, and is probably applicable to the overall last generation MPC family, including the Force.  
 It was done with a special library I wrote , that being used with LD_PRELOAD allows to dump all midi traffic between the MPC standalone software and the MPC controller on the console.  
 
-You will find more details here : https://github.com/TheKikGen/MPC-LiveXplore/tree/master/src/preload_libs
+You will find more details here : https://github.com/TheKikGen/MPCLiveXplore-libs#tkgl_ctrldump
 
 ![MPC CC internal controller mapping](https://github.com/TheKikGen/MPC-LiveXplore/blob/master/pic/MPC%20LIve%20Controller%20-%20Midi%20mapping.png?raw=true)
 
