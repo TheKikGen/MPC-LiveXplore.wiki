@@ -21,12 +21,11 @@ Some Examples :
 `convert mpc_splash.png -rotate 90 bgra:mpc_splash90.data`
 
 
-- To display the splash screen
-`cat mpc_splash90.data>/dev/fb0`
+- To display the splash screen `cat mpc_splash90.data>/dev/fb0`
 
 The MPC/Force splash screen are stored as a [partition](https://github.com/TheKikGen/MPC-LiveXplore/wiki/MPC-Live-X-internal-EMMC-disk-informations).  
 It is possible to dump the recovery splash screen directly to a file. 
-# cat /dev/mmcblk2p5 > mpc_splash.data
+`# cat /dev/mmcblk2p5 > mpc_splash.data`
 
 
 
