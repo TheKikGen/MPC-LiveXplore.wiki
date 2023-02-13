@@ -22,7 +22,7 @@ Some Examples :
 
 
 - To display the splash screen
-cat mpc_splash90.data>/dev/fb0
+`cat mpc_splash90.data>/dev/fb0`
 
 The MPC/Force splashscreen is stored as a partition. You can use dd to change permanently the splash screen to your own one, BUT I DO NOT RECOMMEND THAT.  Instead , use the bootstrap.
 
