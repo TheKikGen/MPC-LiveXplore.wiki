@@ -6,19 +6,20 @@
 
 ## Akai  InMusic device Ids 
 
-
 * ACV0 MPC Renaissance
 * ACV1 MPC Studio
 * ACV3 MPC Element 
 * ACV5 MPC X
+* ACV5S MPC XL ?
 * ACV6 ?
 * ACV7 MPC Touch
 * ACV8 MPC Live 
 * ACV9 MPC Studio Black 
 * ACVA MPC One 
+* ACVA2 MPC ONE 2 ?
 * ACVB MPC Live Mk II
 * ACVF MPC Studio 2
-* ACVM (MPC Keys ?)
+* ACVM MPC Keys 61
 * ACVS (MPC desktop in remote mirroring mode ?)
 * ADA2 Force 
 * ACVK (Force Keys ?)
@@ -30,4 +31,13 @@
 * JP14 SC6000M PRIME
 * JC11 PRIME 4
 * JC16 PRIME 2
+* JP20 SC LIVE 2
+* JP21 SC LIVE 4
+* JC11 PRIME 4
+* JC16 PRIME 2
+* NH08 MIXSTREAM PRO
+* NH09
+* NH10 MIXSTREAM PRO GO
+* LDMD 
 * HG03 Headrush
+
