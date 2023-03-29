@@ -148,7 +148,7 @@ amidi -p hw:1,0,0 -S 'b0 49 01 b0 50 01 b0 51 03 b0 52 01'
 
 # On the hardware side
 
-The MIDI is operated by a [STM32F401](https://www.st.com/en/microcontrollers-microprocessors/stm32f401.html), an ARM Cortex M4 based MCU, running probably at 84 MHz.  The STM32F401 has usually from 128 to 512 Kbytes of Flash,96 Kbytes of SRAM, and : 
+The MPC controller is operated by a [STM32F401](https://www.st.com/en/microcontrollers-microprocessors/stm32f401.html), an ARM Cortex M4 based MCU, running probably at 84 MHz.  The STM32F401 has usually from 128 to 512 Kbytes of Flash,96 Kbytes of SRAM, and : 
 * 3x USARTs running at up to 10.5 Mbit/s,
 * 4x SPI running at up to 42 Mbit/s,
 * 3x I²C,
