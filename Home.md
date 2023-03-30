@@ -61,6 +61,8 @@
         <li class="Box-row">
           <strong><a class="d-block" href="https://github.com/TheKikGen/MPC-LiveXplore/wiki/Splash-screen-image-format">MPC and Force splash screen images format</a></strong>
         </li>
+        <li class="Box-row">
+          <strong><a class="d-block" href="https://github.com/TheKikGen/MPC-LiveXplore/wiki/DIRECT-DOWNLOAD-LINKS-FOR-AKAI-AIR-PLUGINS-CONTENTS
+">Direct download links for Akai & Air plugins contents</a></strong>
+        </li>
     </ul>
-
-
