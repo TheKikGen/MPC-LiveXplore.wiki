@@ -269,6 +269,72 @@ Download        [=========================] 100%        98304 bytes
 Download done.
 done parsing DfuSe file
 ````
+# Devices names from firmwares
 
+## ACV5 (MPC X)
+Device name : 
+* MPC X Controller 
+Ports :
+* MPC Public 
+* MPC Private 
+* MPC MIDI Port A 
+* MPC MIDI Port B
+* MPC MIDI Port C
+* MPC MIDI Port D
 
+## ACV8 (MPC Live)
+Device name :
+* MPC Live Controller
+Ports :
+* MPC Public
+* MPC Private
+* MPC MIDI Port A
+* MPC MIDI Port B
+* MPC MIDI Port C
+* MPC MIDI Port D
 
+## ACVA (MPC One)
+Device name :
+* MPC One MIDI
+Ports :
+* MPC Studio Live Public
+* MPC Studio Live Private
+* MPC Studio Live MIDI Port
+
+## ACVB (MPC Live 2)
+Device name :
+* MPC Live II
+Ports :
+* MPC Public
+* MPC Private
+* MPC MIDI Port A
+* MPC MIDI Port B
+* MPC MIDI Port C
+* MPC MIDI Port D
+
+## ACVK (Force 6)
+Device name :
+* Force 6 USB Device
+Ports :
+* Force 6 Public
+* Force 6 Private
+* Force 6 MIDI Port
+
+## ACVM (MPC Key 61)
+Device name :
+* MPC Key 61
+Ports :
+* MPC Public
+* MPC Private
+* MPC MIDI Port A
+* MPC MIDI Port B
+* MPC MIDI Port C
+* MPC MIDI Port D
+
+## ADA2 (Force)
+Device name :
+* Akai Pro Force
+Ports :
+* Akai Pro Force Public
+* Akai Pro Force Private
+* Akai Pro Force MIDI Port
