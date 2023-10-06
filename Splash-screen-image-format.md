@@ -7,7 +7,7 @@
 ## Akai  MPC and Force splash screens image format 
 
 
-Splash MPC/Force Image format are RAW BRGA, width: 800 height: 1280 32 bits colors depth.
+Splash MPC/Force Image format are RAW BGRA, width: 800 height: 1280 32 bits colors depth.
 On the MPC X, because the touch panel is different, image is 1200x800.
 
 You can use "convert" from  [ImageMagick utilities](https://imagemagick.org/script/download.php) to make your own splash screen.
