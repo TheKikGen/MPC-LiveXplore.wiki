@@ -4,7 +4,7 @@
            |   | | |  __/  . \  |   <  |   |  __/ |   |  |     (   | |   |\__ \
           _|  _| |_|\___| _|\_\_|_|\_\\____|\___|_|  _| _____|\__,_|_.__/ ____/
 
-
+NB : This page is about the IamForce "Proof Of Concept". If your are searching the last version of IamForce, please check the documentation [here.](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki)
 
 # IAMForce
 
