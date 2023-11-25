@@ -146,6 +146,62 @@ Light some pads :
 amidi -p hw:1,0,0 -S 'b0 49 01 b0 50 01 b0 51 03 b0 52 01'
 ````
 
+
+# MPC Sysex messages
+
+Somes sysex messages were partially decoded (thanks to Lenore Byron from the MPC Hacking group).
+
+Sysex Format:
+	F0 47 00 pid cmd plh pll [payload] F7
+
+	[ F0 47 00 ] - Akai Prefix
+	[ pid ] - Product ID:
+		3A - MPC X controller
+		3B - MPC Live
+		46 - MPC One
+		47 - MPC Live II
+		40 - MPC Force
+		41 - MPC Force 6 (Unreleased)
+
+	[ plh plh ] - Payload Length
+
+Known Sysex Commands:
+	0B - Set OLED Pixels (Payload 7 or more bytes)
+		- 5 command bytes, followed by payload bytes
+		- Payload bytes are packed into 7 bit bytes, MSB-first
+		- Command:
+			[display] [starty] [endy] [startx] [endx]
+			Displays are 128x32 pixels
+
+	0C - Unknown (Payload 7, 9, 11, ... bytes)
+	10 - Unknown (Payload 7 bytes)
+	40 - Unknown (No Payload)
+		Reply: F0 47 00 3A 40 0 13 [ 19 bytes ] F7
+
+	41 - Unknown (No Payload)
+		Reply: F0 47 00 3A 41 0 13 [ 19 bytes ] F7
+
+	50 - Unknown (Payload 16 bytes)
+		Reply: F0 47 00 3A 51 00 20 [ 32 bytes ] F7
+	52 - Unknown (Payload 4 bytes)
+		Reply: F0 47 00 3A 53 00 05 [ payload ] 02 F7
+	54 - Unknown (Payload 2, 4, or 6 bytes)
+	5A - Unknown (Payload 0 or 32 bytes) 
+		- Pad configuration of some sort.
+
+	62 - Unknown (Payload 1 byte)
+		- Set midi port to send events to?
+
+	64 - Unknown (Payload 3 bytes)
+	65 - Unknown (Payload multiples of 4 bytes)
+	72 - Enter DFU Mode
+	78 - Unknown (Payload 4 bytes)
+	79 - Unknown (Payload 16 bytes)
+	
+
+
+
+
 # On the hardware side
 
 The MPC controller is operated by a [STM32F401](https://www.st.com/en/microcontrollers-microprocessors/stm32f401.html), an ARM Cortex M4 based MCU, running probably at 84 MHz.  The STM32F401 has usually from 128 to 512 Kbytes of Flash,96 Kbytes of SRAM, and : 
