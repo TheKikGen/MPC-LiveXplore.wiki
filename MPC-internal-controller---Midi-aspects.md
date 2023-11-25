@@ -152,6 +152,7 @@ amidi -p hw:1,0,0 -S 'b0 49 01 b0 50 01 b0 51 03 b0 52 01'
 Somes sysex messages were partially decoded (thanks to Lenore Byron from the MPC Hacking group).
 
 Sysex Format:
+````
 	F0 47 00 pid cmd plh pll [payload] F7
 
 	[ F0 47 00 ] - Akai Prefix
@@ -164,8 +165,11 @@ Sysex Format:
 		41 - MPC Force 6 (Unreleased)
 
 	[ plh plh ] - Payload Length
+````
 
 Known Sysex Commands:
+
+````
 	0B - Set OLED Pixels (Payload 7 or more bytes)
 		- 5 command bytes, followed by payload bytes
 		- Payload bytes are packed into 7 bit bytes, MSB-first
@@ -198,9 +202,7 @@ Known Sysex Commands:
 	78 - Unknown (Payload 4 bytes)
 	79 - Unknown (Payload 16 bytes)
 	
-
-
-
+````
 
 # On the hardware side
 
