@@ -168,7 +168,7 @@ Sysex Format:
 ````
 
 Known Sysex Commands:
-
+ 
 ````
 	0B - Set OLED Pixels (Payload 7 or more bytes)
 		- 5 command bytes, followed by payload bytes
@@ -197,7 +197,7 @@ Known Sysex Commands:
 		- Set midi port to send events to?
 
 	64 - Unknown (Payload 3 bytes)
-	65 - Unknown (Payload multiples of 4 bytes)
+	65 - Set Pad color (Payload 4 bytes) : [Pad #] [R] [G] [B] F7
 	72 - Enter DFU Mode
 	78 - Unknown (Payload 4 bytes)
 	79 - Unknown (Payload 16 bytes)
