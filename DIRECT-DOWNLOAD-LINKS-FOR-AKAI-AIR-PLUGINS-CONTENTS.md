@@ -25,8 +25,8 @@ Synths/
 [AIR Music Technology - MPC - AIR Vintage Filter](https://cdn.inmusicbrands.com/akai/20421/AIR%20Music%20Technology%20-%20MPC%20-%20AIR%20Vintage%20Filter.zip)<br>
 
 [Akai Professional - Qubiq - Ring The Alarm](https://cdn.inmusicbrands.com/akai/Qubiq/RingTheAlarm/Akai%20Professional%20-%20Qubiq%20-%20Ring%20The%20Alarm%20-%20ea21bab.2.zip)<br>
-[AIR Music Technology - Qubiq - Sub Factory](https://cdn.inmusicbrands.com/akai/Qubiq/subfactory/4d00384%20-%20AIR%20Music%20Technology%20-%20Qubiq%20-%20Sub%20Factory.2.zip)
-[AIR Music Technology - MPC - AIR Soft Clipper](https://cdn.inmusicbrands.com/akai/PluginContent/AIRSoftClipper_65DB7798/AIR%20Music%20Technology%20-%20MPC%20-%20AIR%20Soft%20Clipper.zip)
+[AIR Music Technology - Qubiq - Sub Factory](https://cdn.inmusicbrands.com/akai/Qubiq/subfactory/4d00384%20-%20AIR%20Music%20Technology%20-%20Qubiq%20-%20Sub%20Factory.2.zip)<br>
+[AIR Music Technology - MPC - AIR Soft Clipper](https://cdn.inmusicbrands.com/akai/PluginContent/AIRSoftClipper_65DB7798/AIR%20Music%20Technology%20-%20MPC%20-%20AIR%20Soft%20Clipper.zip)<br>
 
 To download a plugin, simply click on one of the link above. 
 The Fabric collection are not individual plugins. The main Fabric plugin is required for the other 3 to work (XL, Piano, Electric Piano).
