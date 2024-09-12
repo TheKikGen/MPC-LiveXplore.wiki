@@ -20,6 +20,7 @@
 * ACVB MPC Live Mk II
 * ACVF MPC Studio 2
 * ACVM MPC Keys 61
+* ACVR MPC Key 37
 * ACVS (MPC desktop in remote mirroring mode ?)
 * ADA2 Force 
 * ACVK (Force Keys ?)
