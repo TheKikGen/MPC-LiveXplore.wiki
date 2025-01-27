@@ -10,7 +10,7 @@
 * Update image format is different( I have developed a new mpcimg2 dedicated to it. Available soon).
 * New build system : YOCTO instead of Buildroot previously
 * A new specific utily **edisksctl** developed by InMusic to mount parition instead of previous udisks tool
-* libc 
+* libc upgraded to 2.39
 ````
 Linux version 6.6.64-az01-2024-12-09-rt45 (oe-user@oe-host) (arm-poky-linux-gnueabi-gcc (GCC) 13.3.0, GNU ld (GNU Binutils) 2.42.0.20240723) #1 SMP PREEMPT_RT Mon Dec 9 11:45:57 UTC 2024
 CPU: ARMv7 Processor [410fc0d1] revision 1 (ARMv7), cr=10c5387d
