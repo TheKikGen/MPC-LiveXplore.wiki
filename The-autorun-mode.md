@@ -1,4 +1,5 @@
 When the MPC binay detects an "autorun.json", it will launch the script configured in the "script" tag with a sh system command.
+![image](https://github.com/user-attachments/assets/f5efeee8-e989-4b4c-bde5-2fca6d8db7c1)
 
 autorun.json
 ````
