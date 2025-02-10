@@ -63,11 +63,13 @@ When we compute the SHA256 key of that sh script file, we get :
 d5f9f6a6e6e9e8f7d7820f0ad4797e132de9eeec78af1404fe2eac36a121a7ebe
 ````
 A part of the 2 keys is common :
+````
 Check file
 <da90f08f7>
 <d7820f0ad4797e132de9eeec78af1404fe2eac36a121a7ebe>
 => This is a part of the SHA256 computed above without the header d5f9f6a6e6e9e8f7
 <4304da>
+````
 
 
 
