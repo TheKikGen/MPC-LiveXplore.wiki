@@ -4,8 +4,9 @@ If you want to get instant download from any computer rather than doing that fro
 
 Synths/                        
 
-[
 From that url : https://authorizations.akaipro.com/MPC/ACVS-PluginContent-1-v3.4-release-e31c0284.xml
+
+
 
 AIR Music Technology - MPC - AIR Flavor Pro<br>
 https://cdn.inmusicbrands.com/akai/20421/AIR%20Music%20Technology%20-%20MPC%20-%20AIR%20Flavor%20Pro.2.zip<br>
