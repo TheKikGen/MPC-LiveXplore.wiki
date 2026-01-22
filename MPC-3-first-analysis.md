@@ -7,7 +7,7 @@
 
 ## MPC V3 first level analysis
 
-* Update image format is different( I have developed a new mpcimg2 dedicated to it. Available soon).
+* Update image format for GEN1 is different( I have developed a new mpcimg2 dedicated to it. Available soon).
 * New build system : YOCTO instead of Buildroot previously
 * A new specific utily **edisksctl** developed by InMusic to mount parition instead of previous udisks tool
 * libc upgraded to 2.39
