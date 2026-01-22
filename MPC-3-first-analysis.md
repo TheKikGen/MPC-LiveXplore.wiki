@@ -42,4 +42,46 @@ Remount sdcard to run binaries :
 mount -o remount,rw,exec /dev/sda1
 
 ````
+About the GEN2 update image (MPC III hardware)
+. Image is a new format, not compressed anymore
+. Image embeds 3 linux partitions
+. The third is the Linux main filesystem 
+With the 3.70 update image, using Binwalk, you will find the offset : 
+````
+$ binwalk MPC-3.7.0-Gen2-Update 
+````
+The first column is the offset in decimal you need to mount the image.  The offset for this upadate is 56819712 bytes.
+````
+$ sudo mount -o loop,offset=56819712 MPC-3.7.0-Gen2-Update ./mpcdev
+$ ll mpcdev
+total 112
+drwxr-xr-x 25 root   root    4096 Jan  8 16:40 ./
+drwxr-x--- 25 franck franck  4096 Jan 22 18:15 ../
+lrwxrwxrwx  1 root   root       7 Jan  6 12:26 bin -> usr/bin/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 boot/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 content/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 data/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 dev/
+drwxr-xr-x 29 root   root    4096 Jan  6 12:26 etc/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 factory/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 home/
+lrwxrwxrwx  1 root   root       7 Jan  6 12:26 lib -> usr/lib/
+drwx------  2 root   root   16384 Jan  8 16:40 lost+found/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 media/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 mnt/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 nvme/
+dr-xr-xr-x  2 root   root    4096 Jan  6 12:26 proc/
+drwx------  3 root   root    4096 Jan  6 12:26 root/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 run/
+lrwxrwxrwx  1 root   root       8 Jan  6 12:26 sbin -> usr/sbin/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 sdcard/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 secure-media/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 srv/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 storage/
+drwxr-xr-x  2 root   root    4096 Jan  6 12:26 synths/
+dr-xr-xr-x  2 root   root    4096 Jan  6 12:26 sys/
+drwxrwxrwt  2 root   root    4096 Jan  6 12:26 tmp/
+drwxr-xr-x 10 root   root    4096 Jan  6 12:26 usr/
+drwxr-xr-x  8 root   root    4096 Jan  6 12:26 var/
+````
 
