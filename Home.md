@@ -18,7 +18,7 @@ Welcome to the central knowledge base for AKAI MPC Standalone & Force hardware c
 *   **[📁 About Overlays in the MPC Filesystem](https://github.com/About-overlays-in-the-MPC-filesystem)**
 *   **[⚙️ MPC Settings File Properties](https://github.com/MPC-settings-file-properties)**
 *   **[⚡ The Autorun Mode](https://github.com/The-autorun-mode)**
-*   **[🛠️ Custom Scripts with Autorun on AKAI MPC](https://github.com/Custom-scripts-with-autorun-on-AKAI-MPC)**
+*   **[🛠️ Custom Scripts with Autorun on AKAI MPC](https://github.com/TheKikGen/MPC-LiveXplore/wiki/Custom-scripts-with-autorun-on-AKAI-MPC)**
 *   **[💾 How to Extract the 2.6 rootfs.img from the update.img](https://github.com/How-to-extract-the-2.6-rootfs-img-from-the-update.img)**
 *   **[💻 How to Activate the Linux Serial Console](https://github.com/How-to-activate-the-linux-serial-console)**
 *   **[💾 SSD Partitioning Guide](https://github.com/SSD-partitioning)**
