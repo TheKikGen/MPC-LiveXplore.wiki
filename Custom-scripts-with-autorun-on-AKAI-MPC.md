@@ -142,7 +142,7 @@ It is critically important to understand that you must never modify a single cha
 The "Static/Dynamic" deployment structure has proven completely reliable out of the box across MPC hardware models and the AKAI Force up to firmware **v3.9.1**. It remains a foundation for community-made modifications, custom patches, and SSH setups.
 
 
-## 5. C++ SHA256 encoding extrapolaton deducted from MPC binary
+## 6. C++ SHA256 encoding extrapolaton deducted from MPC binary
 
 ```cpp
 #include <cstdint>
