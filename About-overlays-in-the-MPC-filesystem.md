@@ -1,44 +1,52 @@
-
+```text
         __ __| |           |  /_) |     ___|             |           |
            |   __ \   _ \  ' /  | |  / |      _ \ __ \   |      _` | __ \   __|
            |   | | |  __/  . \  |   <  |   |  __/ |   |  |     (   | |   |\__ \
           _|  _| |_|\___| _|\_\_|_|\_\\____|\___|_|  _| _____|\__,_|_.__/ ____/
+```
 
-## About overlays in the MPC filesystem 
+# 📁 About Overlays in the MPC Filesystem 
 
-in Linux filesystem, an overlay filesystem combines two directories :
-- an ‘upper’ filesystem 
-- a ‘lower’ filesystem. 
+In the Linux filesystem, an **overlay filesystem** combines two directories:
+- An **‘upper’** filesystem 
+- A **‘lower’** filesystem 
 
-When a name exists in both, the object in the ‘upper’ filesystem is visible while the object in the ‘lower’ 
-is either hidden or, in the case of directories, merged with the ‘upper’ object.
+When a name exists in both, the object in the ‘upper’ filesystem is visible while the object in the ‘lower’ is either hidden or, in the case of directories, merged with the ‘upper’ object.
 
-Then whenever a lookup is requested in such a merged directory, the lookup is performed in each actual directory and 
-the combined result is cached in the dentry belonging to the overlay filesystem.  If both actual lookups find directories, both are stored and a merged directory is created, otherwise only one is stored:  the upper if it exists, else the lower.
+Then, whenever a lookup is requested in such a merged directory, the lookup is performed in each actual directory and the combined result is cached in the `dentry` belonging to the overlay filesystem. If both actual lookups find directories, both are stored and a merged directory is created. Otherwise, only one is stored: the upper if it exists, else the lower.
 
-still with me ?
+*Still with me?*
 
-The Akai update process replaces entirely the rootfs partition on the internal ssd : i.e., each time you update your MPC, the entire root filesystem is rewritten with the new one. Overlaying with the "az01-internal" rw partition on the internal disk avoids the user to lost all their system settings, like WIFI configuration, bluetooth peripheral, and for sure, ssh, while allowing updates in /etc /var global.
+---
 
-Logged in the MPC within a SSH session, if we look at mounted volumes with a mount command, we get :
+## 🔄 Firmware Updates & Overlays
 
-````
+The Akai update process replaces entirely the `rootfs` partition on the internal SSD: i.e., each time you update your MPC, the entire root filesystem is rewritten with the new one. Overlaying with the `az01-internal` rw partition on the internal disk avoids the user losing all their system settings (like WIFI configuration, Bluetooth peripherals, and for sure, SSH), while allowing updates in `/etc` and `/var` globally.
+
+Logged into the MPC within an SSH session, if we look at mounted volumes with a `mount` command, we get:
+
+```bash
 (...)
 overlay on /etc type overlay (rw,relatime,lowerdir=/etc,upperdir=/media/az01-internal/system/etc/overlay,workdir=/media/az01-internal/system/etc/.work)
 overlay on /var type overlay (rw,relatime,lowerdir=/var,upperdir=/media/az01-internal/system/var/overlay,workdir=/media/az01-internal/system/var/.work)
 (...)
-````
-(az01-internal is the data partition on the internal emmc disk. sd-card is mounted to /media/az01-internal-sd)
+```
 
-So we have 
-- /var =  /media/az01-internal/system/var/overlay (upper - from sdcard )   +  /var (lower - from ssd)
-- /etc =  /media/az01-internal/system/etc/overlay (upper - from sdcard )   +  /etc (lower - from ssd)
+> 💡 **Note:** `az01-internal` is the data partition on the internal eMMC disk. The SD card is mounted to `/media/az01-internal-sd`.
 
-The “workdir” .work is an empty hidden directory on the same filesystem as upperdir caching the dentry belonging to the overlay filesystem.
+So we have:
+- `/var` = `/media/az01-internal/system/var/overlay` *(upper - from sdcard)* + `/var` *(lower - from ssd)*
+- `/etc` = `/media/az01-internal/system/etc/overlay` *(upper - from sdcard)* + `/etc` *(lower - from ssd)*
 
-Have a closer look on the az01-internal disk partition : 
+The `workdir` `.work` is an empty hidden directory on the same filesystem as `upperdir` caching the `dentry` belonging to the overlay filesystem.
 
-````
+---
+
+## 🌳 The `az01-internal` Partition Tree
+
+Have a closer look on the `az01-internal` disk partition: 
+
+```text
 cd /media/az01-internal/system
 # /media/tkgl/mpcroot/bin/tree
 .
@@ -131,22 +139,33 @@ cd /media/az01-internal/system
             |-- juceAppLock_MPC
             |-- splicesync
             `-- splicesync-log
-````
-If we consider ssh for example, when sshd_config is missing on the az01-internal partition (i suppose being the "factory" default), the sshd_config from the rootfs is selected, so no ssh access enabled. If a sshd_confid exists on the az01-internal partition, it will be the one used by the sshd server, whatever the rootfs /etc/ssh conf is.
+```
 
-So to active ssh, you need to either modify the sshd_config on the az01-internal partition if it exists (impossible without ssh ha ha ha ha...),
-Either delete the file on the az01-internal partition, and modify the file of the updated image.  This is what is done on modified images.
-This approach is working for any other service managed from the /etc directory.
+---
 
-To activate ssh permanently : 
+## 🔒 Activating SSH Permanently
 
-- The overlay on /etc must be stopped : `unmount /etc`, because sshd daemon is pre-started by the system before the overlay it-self.
-- The ro filesystem has to be rw  : `mount -o rw,remount /
-- To enable the sshd service at boot time a link is created in the multi-user.target.wants :
-`ln -s mpcmnt/usr/lib/systemd/system/sshd.service mpcmnt/etc/systemd/system/multi-user.target.wants/sshd.service`
+If we consider SSH for example, when `sshd_config` is missing on the `az01-internal` partition (I suppose being the "factory" default), the `sshd_config` from the `rootfs` is selected, so no SSH access is enabled. If an `sshd_config` exists on the `az01-internal` partition, it will be the one used by the `sshd` server, whatever the `rootfs` `/etc/ssh` conf is.
 
-The sshd_config is in the /etc/ssh directory.
+So to activate SSH, you need to either modify the `sshd_config` on the `az01-internal` partition if it exists *(impossible without SSH ha ha ha ha...)*, or delete the file on the `az01-internal` partition, and modify the file of the updated image. This is what is done on modified images. This approach works for any other service managed from the `/etc` directory.
 
+### Step-by-step activation:
 
+**1. Stop the overlay on `/etc`**
+Because the `sshd` daemon is pre-started by the system before the overlay itself, it must be unmounted:
+```bash
+umount /etc
+```
 
-  
+**2. Remount the filesystem as read-write**
+```bash
+mount -o rw,remount /
+```
+
+**3. Enable the `sshd` service at boot time**
+Create a symbolic link in the `multi-user.target.wants` directory:
+```bash
+ln -s mpcmnt/usr/lib/systemd/system/sshd.service mpcmnt/etc/systemd/system/multi-user.target.wants/sshd.service
+```
+
+> ℹ️ **Info:** The `sshd_config` file is located in the `/etc/ssh` directory.
