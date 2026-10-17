@@ -15,7 +15,7 @@ Welcome to the central knowledge base for AKAI MPC Standalone & Force hardware c
 
 ### 🛠️ Core System & Hardware Hacks
 *   **[🔑 Enabling SSH on the MPC Live / X / One / Force](https://github.com/Enabling-SSH-on-the-MPC-Live-X-one-Force)**
-*   **[📁 About Overlays in the MPC Filesystem](https://github.com/About-overlays-in-the-MPC-filesystem)**
+*   **[📁 About Overlays in the MPC Filesystem](https://github.com/TheKikGen/MPC-LiveXplore/wiki/About-overlays-in-the-MPC-filesystem)**
 *   **[⚙️ MPC Settings File Properties](https://github.com/MPC-settings-file-properties)**
 *   **[⚡ The Autorun Mode](https://github.com/The-autorun-mode)**
 *   **[🛠️ Custom Scripts with Autorun on AKAI MPC](https://github.com/TheKikGen/MPC-LiveXplore/wiki/Custom-scripts-with-autorun-on-AKAI-MPC)**
