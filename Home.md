@@ -31,7 +31,7 @@ Welcome to the central knowledge base for AKAI MPC Standalone & Force hardware c
 
 ### 🎨 Custom Content & Assets
 *   **[🔄 Custom Arp Patterns in Standalone Mode](https://github.com/Custom-Arp-Patterns-in-standalone-mode-for-MPCs-and-Force)**
-*   **[🖼️ MPC and Force Splash Screen Images Format](https://github.com/Splash-screen-image-format)**
+*   **[🖼️ MPC and Force Splash Screen Images Format](https://github.com/TheKikGen/MPC-LiveXplore/wiki/Splash-screen-image-format)**
 *   **[📦 Direct Download Links for Akai & AIR Plugins Contents](https://github.com/DIRECT-DOWNLOAD-LINKS-FOR-AKAI-AIR-PLUGINS-CONTENTS)**
 
 ### 🔍 Device Diagnostics & Hardware Info
