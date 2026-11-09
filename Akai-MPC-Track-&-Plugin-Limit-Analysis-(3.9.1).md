@@ -1,5 +1,3 @@
-# Akai MPC Track & Plugin Limit Analysis (3.9.1)
-
 
 | Category | Description | Default Limit | Virtual Address (IDA) | File Offset | Original Instruction (Hex) | Patch Mechanism |
 |---|---|:---:|:---:|:---:|---|---|
