@@ -1,6 +1,6 @@
 # 🧭 Index Automatique des Articles
 
-Voici la liste de toutes les pages disponibles sur ce Wiki :
+Voici la liste de toutes les pages disponibles sur ce Wiki (28 articles trouvés) :
 
 * [About-overlays-in-the-MPC-filesystem](About-overlays-in-the-MPC-filesystem)
 * [Add-2-new-midi-ports-C-D---a-quick-guide-with-MIDI-OX](Add-2-new-midi-ports-C-D---a-quick-guide-with-MIDI-OX)
