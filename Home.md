@@ -34,7 +34,7 @@ Firmware breakdown, memory limits, architecture deep-dives, and cross-flashing e
 * **[Reverse-Engineering the MPC Memory Limit Architecture (`MemoryUsageMonitor`)](Reverse‐Engineering-the-MPC-Memory-Limit-Architecture-(`MemoryUsageMonitor`))** – Deep dive into RAM constraints and internal memory policing.
 * **[Akai MPC Track & Plugin Limit Analysis (v3.9.1)](Akai-MPC-Track-&-Plugin-Limit-Analysis-(3.9.1))** – Constraints, performance ceilings, and resource caps.
 * **[Akai MPC Firmware & Privacy (v3.9.1)](Akai-MPC-Firmware-&-Privacy-(v3.9.1))** – Telemetry, analytics, and network reporting analysis.
-* **[Iamforce: A MPC Live like a Force (Proof of Concept)](Iamforce-:-a-MPC-Live-like-a-Force-proof-of-concept)** – Running the Akai Force firmware environment on an MPC Live.
+* **[Iamforce: A MPC Live like a Force (Proof of Concept)](https://github.com/TheKikGen/MPC-LiveXplore/wiki/Iamforce-:-a-MPC-Live-like-a-Force-proof-of-concept)** – Running the Akai Force firmware environment on an MPC Live.
 
 ---
 
@@ -75,5 +75,5 @@ Downloads, sound content, and configuration files.
 
 Fixes for common display, driver, and audio buffer issues.
 
-* **[MPC Touch: How to Solve Sound Pops and Cracks](MPC-Touch-:-How-to-solve-sound-pops-and-cracks)** – Optimizing ASIO buffers and USB bandwidth.
+* **[MPC Touch: How to Solve Sound Pops and Cracks](https://github.com/TheKikGen/MPC-LiveXplore/wiki/MPC-Touch-:-How-to-solve-sound-pops-and-cracks)** – Optimizing ASIO buffers and USB bandwidth.
 * **[MPC Touch Black Screen Syndrome (Windows 10)](MPC-Touch-black-screen-syndrom-(Win-10))** – Resolving DisplayLink driver conflicts and blank display issues.
