@@ -1,5 +1,3 @@
-# Akai MPC Firmware (v3.9.1) - Privacy & GDPR Compliance Audit
-
 ## 1. Executive Summary
 
 This audit assesses the privacy architecture, user tracking mechanisms, and European Union data protection compliance (**GDPR - Regulation (EU) 2016/679** and **ePrivacy Directive 2002/58/EC**) of the Akai MPC standalone firmware binary (`MPC` v3.9.1).
