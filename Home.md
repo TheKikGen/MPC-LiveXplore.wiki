@@ -1,32 +1,63 @@
-# 🧭 Index Automatique des Articles
 
-Voici la liste de toutes les pages disponibles sur ce Wiki (28 articles trouvés) :
+        __ __| |           |  /_) |     ___|             |           |
+           |   __ \   _ \  ' /  | |  / |      _ \ __ \   |      _` | __ \   __|
+           |   | | |  __/  . \  |   <  |   |  __/ |   |  |     (   | |   |\__ \
+          _|  _| |_|\___| _|\_\_|_|\_\\____|\___|_|  _| _____|\__,_|_.__/ ____/
 
-* [About-overlays-in-the-MPC-filesystem](About-overlays-in-the-MPC-filesystem)
-* [Add-2-new-midi-ports-C-D---a-quick-guide-with-MIDI-OX](Add-2-new-midi-ports-C-D---a-quick-guide-with-MIDI-OX)
-* [Akai--InMusic-device-Ids](Akai--InMusic-device-Ids)
-* [Akai-MPC-Firmware-&-Privacy-(v3.9.1)](Akai-MPC-Firmware-&-Privacy-(v3.9.1))
-* [Akai-MPC-Track-&-Plugin-Limit-Analysis-(3.9.1)](Akai-MPC-Track-&-Plugin-Limit-Analysis-(3.9.1))
-* [Custom-Arp-Patterns-in-standalone-mode-for-MPCs-and-Force](Custom-Arp-Patterns-in-standalone-mode-for-MPCs-and-Force)
-* [Custom-scripts-with-autorun-on-AKAI-MPC](Custom-scripts-with-autorun-on-AKAI-MPC)
-* [DIRECT-DOWNLOAD-LINKS-FOR-AKAI-AIR-PLUGINS-CONTENTS](DIRECT-DOWNLOAD-LINKS-FOR-AKAI-AIR-PLUGINS-CONTENTS)
-* [Enabling-SSH-on-the-MPC-Live-X-one-Force](Enabling-SSH-on-the-MPC-Live-X-one-Force)
-* [How-to-activate-the-linux-serial-console](How-to-activate-the-linux-serial-console)
-* [How-to-extract-the-2.6-rootfs-img-from-the-update.img](How-to-extract-the-2.6-rootfs-img-from-the-update.img)
-* [I2C-Devices](I2C-Devices)
-* [Iamforce-:-a-MPC-Live-like-a-Force-proof-of-concept](Iamforce-:-a-MPC-Live-like-a-Force-proof-of-concept)
-* [Libinput-devices-in-the-MPC](Libinput-devices-in-the-MPC)
-* [MPC-3-first-analysis](MPC-3-first-analysis)
-* [MPC-Live-Hardware-pictures](MPC-Live-Hardware-pictures)
-* [MPC-Live-II-coming-soon...](MPC-Live-II-coming-soon...)
-* [MPC-Live-X-internal-EMMC-disk-informations](MPC-Live-X-internal-EMMC-disk-informations)
-* [MPC-Touch-:-How-to-solve-sound-pops-and-cracks](MPC-Touch-:-How-to-solve-sound-pops-and-cracks)
-* [MPC-Touch-black-screen-syndrom-(Win-10)](MPC-Touch-black-screen-syndrom-(Win-10))
-* [MPC-and-Force-global-midi-mapping-in-standalone-mode-how-to](MPC-and-Force-global-midi-mapping-in-standalone-mode-how-to)
-* [MPC-internal-controller---Midi-aspects](MPC-internal-controller---Midi-aspects)
-* [MPC-settings-file-properties](MPC-settings-file-properties)
-* [MPCs-and-other-InMusic-products-serial-number-structure](MPCs-and-other-InMusic-products-serial-number-structure)
-* [Reverse‐Engineering-the-MPC-Memory-Limit-Architecture-(`MemoryUsageMonitor`)](Reverse‐Engineering-the-MPC-Memory-Limit-Architecture-(`MemoryUsageMonitor`))
-* [SSD-partitioning](SSD-partitioning)
-* [Splash-screen-image-format](Splash-screen-image-format)
-* [The-autorun-mode](The-autorun-mode)
+# ============================================================================
+# THE KIKGEN LABS - MAKEFILE FOR AKAI MPC LIVE / ONE / X / FORCE (ARMv7hf)
+# ============================================================================
+
+CXX_ARMV7   ?= arm-linux-gnueabihf-g++
+CC_ARMV7    ?= arm-linux-gnueabihf-gcc
+CXX_AARCH64 ?= aarch64-linux-gnu-g++
+CXX_NATIVE  ?= g++
+STRIP_ARMV7 ?= arm-linux-gnueabihf-strip
+
+CXXFLAGS    := -std=c++17 -O2 -Wall -Wextra -Wno-format-truncation -Iinclude -pthread
+LDFLAGS     := -lasound -lpthread -ldl
+
+SRCS        := src/tkgl_gfx.cpp src/tkgl_config.cpp src/tkgl_ui_toolkit.cpp src/main.cpp
+TARGET      := mpc_plugin_manager_fb
+
+.PHONY: all armv7 patched aarch64 native single clean check-glibc
+
+all: armv7
+
+armv7:
+	$(CXX_ARMV7) $(CXXFLAGS) -march=armv7-a -mfpu=neon $(SRCS) -o $(TARGET) $(LDFLAGS)
+	@$(MAKE) --no-print-directory check-glibc BIN=$(TARGET)
+
+# Patched target: specific case to handle GLIBC conflicts
+# target_libs must contain all /usr/lib /lib /lib32 files from the targeted device
+
+csu_stubs.c:
+	@printf "void __libc_csu_init(int argc, char **argv, char **envp) {\n    (void)argc; (void)argv; (void)envp;\n}\nvoid __libc_csu_fini(void) {}\n" > $@
+
+csu_stubs.o: csu_stubs.c
+	$(CC_ARMV7) -c $< -o $@
+
+patched: $(SRCS) csu_stubs.o
+	$(CXX_ARMV7) $(CXXFLAGS) -march=armv7-a -mfpu=neon $(SRCS) csu_stubs.o -o $(TARGET) \
+		-L./target_libs -Wl,-rpath-link=./target_libs $(LDFLAGS)
+	$(STRIP_ARMV7) $(TARGET)
+	@$(MAKE) --no-print-directory check-glibc BIN=$(TARGET)
+
+check-glibc:
+	@echo "--- Target binary version dependencies ($(BIN)) ---"
+	@MAX_C=$$(strings $(BIN) 2>/dev/null | grep -E '^GLIBC_[0-9.]+' | sort -uV | tail -n1); \
+	MAX_CXX=$$(strings $(BIN) 2>/dev/null | grep -E '^GLIBCXX_[0-9.]+' | sort -uV | tail -n1); \
+	echo "  Max GLIBC   : $${MAX_C:-None}"; \
+	echo "  Max GLIBCXX : $${MAX_CXX:-None}"
+
+aarch64:
+	$(CXX_AARCH64) $(CXXFLAGS) $(SRCS) -o $(TARGET)_arm64 $(LDFLAGS)
+
+native:
+	$(CXX_NATIVE) $(CXXFLAGS) $(SRCS) -o $(TARGET)_x86 $(LDFLAGS)
+
+single:
+	$(CXX_ARMV7) -std=c++17 -O2 -Wall -Wextra -Wno-format-truncation -pthread mpc_plugin_manager_fb.cpp -o $(TARGET)
+
+clean:
+	rm -f $(TARGET) $(TARGET)_arm64 $(TARGET)_x86 csu_stubs.c csu_stubs.o
