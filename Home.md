@@ -14,7 +14,7 @@ Voici la liste de toutes les pages disponibles sur ce Wiki (28 articles trouvés
 * [How-to-activate-the-linux-serial-console](How-to-activate-the-linux-serial-console)
 * [How-to-extract-the-2.6-rootfs-img-from-the-update.img](How-to-extract-the-2.6-rootfs-img-from-the-update.img)
 * [I2C-Devices](I2C-Devices)
-* [Iamforce-:-a-MPC-Live-like-a-Force-proof-of-concept](https://github.com/TheKikGen/MPC-LiveXplore/wiki/Iamforce-:-a-MPC-Live-like-a-Force-proof-of-concept)
+* [Iamforce-:-a-MPC-Live-like-a-Force-proof-of-concept](Iamforce-:-a-MPC-Live-like-a-Force-proof-of-concept)
 * [Libinput-devices-in-the-MPC](Libinput-devices-in-the-MPC)
 * [MPC-3-first-analysis](MPC-3-first-analysis)
 * [MPC-Live-Hardware-pictures](MPC-Live-Hardware-pictures)
