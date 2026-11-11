@@ -20,7 +20,7 @@ Voici la liste de toutes les pages disponibles sur ce Wiki (28 articles trouvés
 * [MPC-Live-Hardware-pictures](MPC-Live-Hardware-pictures)
 * [MPC-Live-II-coming-soon...](MPC-Live-II-coming-soon...)
 * [MPC-Live-X-internal-EMMC-disk-informations](MPC-Live-X-internal-EMMC-disk-informations)
-* [MPC-Touch-:-How-to-solve-sound-pops-and-cracks](MPC-Touch-:-How-to-solve-sound-pops-and-cracks)
+* [MPC-Touch-:-How-to-solve-sound-pops-and-cracks](https://github.com/TheKikGen/MPC-LiveXplore/wiki/MPC-Touch-:-How-to-solve-sound-pops-and-cracks)
 * [MPC-Touch-black-screen-syndrom-(Win-10)](MPC-Touch-black-screen-syndrom-(Win-10))
 * [MPC-and-Force-global-midi-mapping-in-standalone-mode-how-to](MPC-and-Force-global-midi-mapping-in-standalone-mode-how-to)
 * [MPC-internal-controller---Midi-aspects](MPC-internal-controller---Midi-aspects)
