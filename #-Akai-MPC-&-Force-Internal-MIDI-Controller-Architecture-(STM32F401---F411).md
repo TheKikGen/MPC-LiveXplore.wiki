@@ -1,4 +1,4 @@
-# Akai MPC & Force Internal MIDI Controller Architecture (STM32F401 / F411)
+
 ## Comprehensive Specification: USB Topologies, Master MIDI & CC Tables, RGB Pad Mapping, Q-Link Banking & OLED Protocols
 
 ---
