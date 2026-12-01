@@ -66,4 +66,4 @@ Rather than bypassing the check entirely, you can raise the threshold from **80%
 
 ### Option 2: Complete Memory Check Bypass (The `1A` -> `EA` patch)
 As analyzed in `MEMORY_CHECK_BYPASS_ANALYSIS.md`:
-* At file offset **`0x146FC84`**
+**
